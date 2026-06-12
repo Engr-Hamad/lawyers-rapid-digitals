@@ -1,1622 +1,1670 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Law Firm Client Acquisition System | Rapid Digitals — Canada & Australia</title>
-  <meta name="description" content="We build complete client acquisition systems for law firms in Canada & Australia. Website + CRM + AI Automation. Respond to every lead in 60 seconds. Starting at $249/mo.">
-  <meta name="keywords" content="law firm website Canada, law firm marketing Australia, legal CRM automation, law firm lead generation, lawyer website design">
-  <meta name="author" content="Rapid Digitals">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://lawyers.rapiddigitals.com/">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://lawyers.rapiddigitals.com/">
-  <meta property="og:title" content="Law Firm Client Acquisition System | Rapid Digitals">
-  <meta property="og:description" content="Stop losing leads at 11PM Friday. We build complete systems — website + CRM + automation — that respond in 60 seconds and fill your pipeline automatically.">
-  <meta property="og:site_name" content="Rapid Digitals">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Law Firm Client Acquisition System | Rapid Digitals">
-  <meta name="twitter:description" content="Website + CRM + AI Automation for law firms in Canada & Australia. Starting at $249/mo.">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "Rapid Digitals — Law Firm Division",
-    "description": "Complete client acquisition systems for law firms in Canada and Australia. Website, CRM, and AI automation bundled into one monthly package.",
-    "url": "https://lawyers.rapiddigitals.com",
-    "areaServed": [{"@type":"Country","name":"Canada"},{"@type":"Country","name":"Australia"}],
-    "serviceType": ["Law Firm Web Design","Legal CRM Setup","Lead Automation","AI Intake Chatbot"],
-    "priceRange": "$249/mo - Custom"
-  }
-  </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Law Firm Client Acquisition System | Rapid Digitals</title>
+<meta name="description" content="Complete client acquisition systems for law firms in Canada & Australia. Website + CRM + AI Automation. Every lead answered in 60 seconds. From $249/mo.">
+<link rel="canonical" href="https://lawyers.rapiddigitals.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
 
 <style>
-/* ============================================================
-   RAPID DIGITALS — LAW FIRM LANDING PAGE
-   ui-ux-pro-max: Legal Services palette
-   Primary: Navy #1E3A8A | CTA: Gold #B45309
-   Fonts: EB Garamond (headings) + Lato (body)
-   ============================================================ */
+/* ═══════════════════════════════════════════════
+   RAPID DIGITALS — LAW FIRM
+   Navy #172554 (midnight) · Amber #B45309
+   White / Cool blue-grey backgrounds  ← LOCKED
+   GSAP + Three.js + Lenis
+═══════════════════════════════════════════════ */
 
 :root {
-  --bg:           #F8FAFC;
-  --bg-white:     #FFFFFF;
-  --bg-section:   #F1F5F9;
-  --bg-dark:      #0F172A;
-  --bg-dark2:     #1E293B;
-  --bg-navy:      #1E3A8A;
-  --primary:      #1E3A8A;
-  --primary-l:    #1E40AF;
-  --secondary:    #334155;
-  --gold:         #B45309;
-  --gold-l:       #D97706;
-  --gold-pale:    #FEF3C7;
-  --text:         #0F172A;
-  --text-muted:   #475569;
-  --text-light:   #94A3B8;
-  --border:       #E2E8F0;
-  --border-navy:  #C7D2FE;
-  --shadow-sm:    0 1px 3px rgba(15,23,42,0.06);
-  --shadow-md:    0 4px 16px rgba(15,23,42,0.10);
-  --shadow-lg:    0 16px 48px rgba(15,23,42,0.14);
-  --shadow-navy:  0 8px 32px rgba(30,58,138,0.20);
-  --r-sm:  6px;
-  --r-md:  10px;
-  --r-lg:  16px;
-  --r-xl:  22px;
-  --r-pill:999px;
-  --transition: 0.22s cubic-bezier(0.4,0,0.2,1);
-  --font-head: 'EB Garamond', Georgia, serif;
-  --font-body: 'Lato', system-ui, sans-serif;
+  /* ── Page backgrounds — LOCKED ── */
+  --pg:      #FFFFFF;
+  --pg2:     #EFF4FB;   /* cool blue-grey — professional legal */
+  --pg3:     #E2EAF6;   /* deeper tint for hover states */
+
+  /* ── Brand Navy: #172554 (midnight navy) ── */
+  --navy:    #172554;
+  --navy-d:  #111C3E;   /* ticker, deeper elements */
+  --navy-l:  #1E3070;   /* hover / lighter shade */
+  --navy-10: rgba(23,37,84,.10);
+  --navy-06: rgba(23,37,84,.06);
+  --navy-04: rgba(23,37,84,.04);
+  --navy-03: rgba(23,37,84,.03);
+
+  /* ── Amber #B45309 — CTAs & ONE accent word only ── */
+  --amb:     #B45309;
+  --amb-h:   #D97706;
+  --amb-10:  rgba(180,83,9,.10);
+  --amb-06:  rgba(180,83,9,.06);
+
+  /* ── Text hierarchy (light sections) ── */
+  --ink:     #0C1322;   /* headings — very dark with navy tint */
+  --ink2:    #1E2A3A;   /* secondary text */
+  --ink3:    #4A5568;   /* body copy */
+  --ink4:    #8FA3BC;   /* captions, meta */
+
+  /* ── Text on navy backgrounds ── */
+  --on-nv:   #FFFFFF;
+  --on-nv2:  rgba(255,255,255,.62);
+  --on-nv3:  rgba(255,255,255,.32);
+
+  /* ── Borders ── */
+  --brd:     rgba(23,37,84,.09);    /* on light bg */
+  --brd2:    rgba(23,37,84,.05);
+  --brd-dk:  rgba(255,255,255,.10); /* on navy bg */
+  --brd-dk2: rgba(255,255,255,.06);
+
+  /* ── Status colours ── */
+  --grn:     #15803D;
+  --grn-bg:  rgba(21,128,61,.08);
+  --red:     #B91C1C;
+  --red-bg:  rgba(185,28,28,.07);
+
+  /* ── Spacing ── */
+  --r:   8px;
+  --r2:  16px;
+  --r3:  24px;
+  --r4:  32px;
+
+  --font: 'Inter', system-ui, -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --ease: cubic-bezier(.16,1,.3,1);
 }
 
-*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-html { scroll-behavior:smooth; }
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+html { overflow-x:hidden; }
 body {
-  font-family: var(--font-body);
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.7;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
+  font-family:var(--font);
+  background:var(--pg);
+  color:var(--ink);
+  cursor:none;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
 }
-
-.container { max-width:1240px; margin:0 auto; padding:0 48px; width:100%; }
 a { text-decoration:none; color:inherit; }
-::selection { background:var(--primary); color:#fff; }
-::-webkit-scrollbar { width:5px; }
-::-webkit-scrollbar-track { background:var(--bg); }
-::-webkit-scrollbar-thumb { background:var(--border-navy); border-radius:3px; }
+button { font-family:var(--font); cursor:none; border:none; background:none; }
+::selection { background:var(--navy); color:#fff; }
+:focus-visible { outline:2px solid var(--amb); outline-offset:3px; border-radius:4px; }
 
-/* ── BUTTONS ──────────────────────────────────────── */
-.btn {
-  display:inline-flex; align-items:center; gap:8px;
-  padding:14px 30px; border-radius:var(--r-sm);
-  font-family:var(--font-body); font-weight:700;
-  font-size:0.95rem; cursor:pointer; border:none;
-  transition:var(--transition); position:relative; overflow:hidden;
-  letter-spacing:0.02em; white-space:nowrap;
-}
-.btn::after {
-  content:''; position:absolute; inset:0;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.18),transparent);
-  transform:translateX(-100%); transition:transform 0.5s ease;
-}
-.btn:hover::after { transform:translateX(100%); }
+::-webkit-scrollbar { width:3px; }
+::-webkit-scrollbar-track { background:var(--pg); }
+::-webkit-scrollbar-thumb { background:var(--brd); border-radius:2px; }
 
-.btn-gold {
-  background:linear-gradient(135deg,var(--gold),var(--gold-l));
-  color:#fff; box-shadow:0 4px 18px rgba(180,83,9,0.35);
-}
-.btn-gold:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(180,83,9,0.45); }
+/* Layout */
+.wrap { max-width:1200px; margin:0 auto; padding:0 56px; }
+@media(max-width:768px){ .wrap { padding:0 20px; } }
 
-.btn-navy {
-  background:linear-gradient(135deg,var(--primary),var(--primary-l));
-  color:#fff; box-shadow:var(--shadow-navy);
-}
-.btn-navy:hover { transform:translateY(-2px); box-shadow:0 12px 36px rgba(30,58,138,0.32); }
-
-.btn-outline {
-  background:transparent; color:var(--primary);
-  border:2px solid var(--border-navy);
-}
-.btn-outline:hover { border-color:var(--primary); background:rgba(30,58,138,0.04); transform:translateY(-2px); }
-
-.btn-outline-white {
-  background:transparent; color:#fff;
-  border:2px solid rgba(255,255,255,0.35);
-}
-.btn-outline-white:hover { border-color:#fff; background:rgba(255,255,255,0.08); transform:translateY(-2px); }
-
-/* ── NAVBAR ───────────────────────────────────────── */
-.navbar {
-  position:fixed; top:16px; left:50%; transform:translateX(-50%);
-  width:calc(100% - 48px); max-width:1240px; z-index:1000;
-  background:rgba(248,250,252,0.78); backdrop-filter:blur(20px);
-  -webkit-backdrop-filter:blur(20px);
-  border:1px solid rgba(199,210,254,0.4);
-  border-radius:var(--r-lg); padding:13px 28px;
-  display:flex; align-items:center; justify-content:space-between;
-  transition:var(--transition);
-}
-.navbar.scrolled {
-  background:rgba(255,255,255,0.95);
-  box-shadow:0 6px 28px rgba(15,23,42,0.10); top:8px;
-}
-.nav-logo {
-  display:flex; align-items:center; gap:10px;
-  font-family:var(--font-head); font-size:1.3rem;
-  font-weight:700; color:var(--text);
-}
-.nav-logo-icon {
-  width:36px; height:36px;
-  background:linear-gradient(135deg,var(--primary),var(--primary-l));
-  border-radius:8px; display:flex; align-items:center; justify-content:center;
-}
-.nav-logo-icon svg { width:18px; height:18px; stroke:#fff; stroke-width:2; fill:none; }
-.logo-rapid { color:var(--primary); }
-.logo-law { color:var(--gold); }
-
-.nav-links { display:flex; align-items:center; gap:32px; list-style:none; }
-.nav-links a {
-  font-family:var(--font-body); font-weight:400; font-size:0.88rem;
-  color:var(--text-muted); transition:var(--transition); letter-spacing:0.02em;
-}
-.nav-links a:hover { color:var(--primary); }
-
-.nav-cta { display:flex; align-items:center; gap:10px; }
-.btn-nav { padding:10px 20px; font-size:0.85rem; border-radius:var(--r-sm); }
-.nav-hamburger {
-  display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px;
-}
-.nav-hamburger span {
-  display:block; width:22px; height:2px;
-  background:var(--text); border-radius:2px; transition:var(--transition);
-}
-
-/* ── HERO ─────────────────────────────────────────── */
-.hero {
-  min-height:100vh; display:flex; align-items:center;
-  padding:140px 0 80px; position:relative; overflow:hidden;
-  background:linear-gradient(155deg,#F8FAFC 0%,#EEF2FF 50%,#E0E7FF 100%);
-}
-
-/* Subtle background grid */
-.hero::before {
-  content:'';
-  position:absolute; inset:0;
-  background-image:
-    linear-gradient(rgba(30,58,138,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(30,58,138,0.04) 1px, transparent 1px);
-  background-size:48px 48px;
-  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
-}
-
-/* Gold accent line */
-.hero::after {
-  content:'';
-  position:absolute; left:0; top:0;
-  width:4px; height:100%;
-  background:linear-gradient(180deg, transparent, var(--gold), transparent);
-  opacity:0.6;
-}
-
-/* Floating orbs */
-.orb {
-  position:absolute; border-radius:50%;
-  filter:blur(90px); opacity:0.18;
-  animation:orbFloat 10s ease-in-out infinite;
-}
-.orb-1 { width:480px; height:480px; background:var(--primary); top:-120px; right:-80px; animation-delay:0s; }
-.orb-2 { width:300px; height:300px; background:var(--gold); bottom:60px; left:-60px; animation-delay:4s; }
-.orb-3 { width:200px; height:200px; background:var(--primary-l); top:40%; left:35%; animation-delay:2s; }
-@keyframes orbFloat {
-  0%,100% { transform:translateY(0) scale(1); }
-  50%      { transform:translateY(-24px) scale(1.06); }
-}
-
-.hero-grid {
-  display:grid; grid-template-columns:1fr 1fr;
-  gap:64px; align-items:center; position:relative; z-index:1;
-}
-
-.hero-eyebrow {
-  display:inline-flex; align-items:center; gap:8px;
-  background:rgba(30,58,138,0.07);
-  border:1px solid rgba(30,58,138,0.18);
-  border-radius:var(--r-pill);
-  padding:7px 16px; margin-bottom:22px;
-  font-family:var(--font-body); font-size:0.78rem;
-  font-weight:700; color:var(--primary);
-  letter-spacing:0.08em; text-transform:uppercase;
-}
-.eyebrow-dot {
+/* ── Cursor ───────────────────────────────────── */
+#cdot {
+  position:fixed; z-index:9999; pointer-events:none;
   width:7px; height:7px; border-radius:50%;
-  background:var(--gold); animation:pulse 2s infinite;
+  background:var(--amb); transform:translate(-50%,-50%);
+  transition:width .15s,height .15s,background .2s;
 }
-@keyframes pulse {
-  0%,100% { transform:scale(1); opacity:1; }
-  50%      { transform:scale(1.6); opacity:0.55; }
+#cring {
+  position:fixed; z-index:9998; pointer-events:none;
+  width:28px; height:28px; border-radius:50%;
+  border:1.5px solid rgba(23,37,84,.30);
+  transform:translate(-50%,-50%);
+  transition:width .35s var(--ease),height .35s var(--ease),border-color .25s;
 }
+body.hov #cdot  { width:12px; height:12px; background:var(--navy); }
+body.hov #cring { width:40px; height:40px; border-color:rgba(23,37,84,.22); }
+
+/* ── Scroll progress ──────────────────────────── */
+#sprog { position:fixed; top:0; left:0; width:100%; height:2px; z-index:999; pointer-events:none; }
+#sprog-bar { height:100%; width:0%; background:linear-gradient(90deg,var(--navy),var(--amb)); transition:width .05s; }
+
+/* ── NAVBAR ───────────────────────────────────── */
+.nav {
+  position:fixed; inset:0 0 auto; height:64px; z-index:500;
+  transition:background .35s, box-shadow .35s, border-color .35s;
+  border-bottom:1px solid transparent;
+}
+.nav.up {
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+  border-bottom-color:var(--brd);
+  box-shadow:0 1px 20px rgba(15,23,42,.06);
+}
+.nav-in {
+  height:100%; display:flex; align-items:center;
+  justify-content:space-between;
+}
+.nav-logo { display:flex; align-items:center; gap:9px; }
+
+/* Logo crossfade: white at top (on navy hero) → coloured when scrolled (on white nav) */
+.nlg-ic {
+  position:relative;
+  width:30px; height:30px; flex-shrink:0;
+}
+.nlg-ic img {
+  position:absolute; top:0; left:0;
+  width:30px; height:30px;
+  border-radius:6px;
+  transition:opacity .35s ease;
+}
+.nlg-wm {
+  position:relative;
+  height:18px; flex-shrink:0;
+}
+.nlg-wm .logo-wht {
+  display:block; height:18px; width:auto;  /* sets container width */
+  visibility:visible;
+}
+.nlg-wm .logo-col {
+  position:absolute; top:0; left:0;
+  height:18px; width:auto;
+}
+/* Default (over navy hero): show white, hide coloured */
+.logo-wht { opacity:1; }
+.logo-col { opacity:0; }
+/* After scroll (white navbar): hide white, show coloured */
+.nav.up .logo-wht { opacity:0; }
+.nav.up .logo-col { opacity:1; }
+
+.nav-links { display:flex; gap:36px; list-style:none; }
+.nav-links a {
+  font-size:13.5px; font-weight:500;
+  color:rgba(255,255,255,.6);
+  transition:color .2s;
+}
+.nav.up .nav-links a { color:var(--ink3); }
+.nav-links a:hover { color:#fff; }
+.nav.up .nav-links a:hover { color:var(--navy); }
+
+.nav-acts { display:flex; gap:8px; align-items:center; }
+
+.nb-ghost {
+  padding:8px 17px; border-radius:var(--r2);
+  font-size:13px; font-weight:600;
+  border:1px solid rgba(255,255,255,.2); color:#fff;
+  transition:all .2s; cursor:none;
+}
+.nb-ghost:hover { border-color:rgba(255,255,255,.45); background:rgba(255,255,255,.07); }
+.nav.up .nb-ghost { border-color:var(--brd); color:var(--ink); background:transparent; }
+.nav.up .nb-ghost:hover { border-color:var(--navy); background:var(--navy-06); }
+
+.nb-fill {
+  padding:9px 20px; border-radius:var(--r2);
+  font-size:13px; font-weight:700;
+  background:var(--amb); color:#fff;
+  box-shadow:0 2px 14px rgba(180,83,9,.28);
+  transition:background .2s, transform .15s, box-shadow .2s; cursor:none;
+}
+.nb-fill:hover { background:var(--amb-h); transform:translateY(-1px); box-shadow:0 4px 22px rgba(180,83,9,.36); }
+
+.nav-ham { display:none; flex-direction:column; gap:5px; padding:4px; cursor:none; }
+.nav-ham span { display:block; width:20px; height:1.5px; background:#fff; transition:.3s; border-radius:1px; }
+.nav.up .nav-ham span { background:var(--ink); }
+
+/* ════════════════════════
+   HERO — Navy
+════════════════════════ */
+.hero {
+  position:relative; min-height:100svh;
+  background:var(--navy);
+  display:flex; align-items:center;
+  padding-top:64px; overflow:hidden;
+}
+
+/* Geometric grid — subtle */
+.hero::before {
+  content:''; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:80px 80px;
+}
+
+/* Left vignette — protects text legibility */
+.hero::after {
+  content:''; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:radial-gradient(ellipse 70% 120% at -5% 50%, rgba(22,45,110,.99) 25%, transparent 68%);
+}
+
+/* Wave transition to white */
+.hero-wave {
+  position:absolute; bottom:-1px; left:0; right:0; z-index:3; pointer-events:none;
+  line-height:0;
+}
+.hero-wave svg { display:block; width:100%; }
+
+#hcanvas {
+  position:absolute; top:0; right:0;
+  width:60%; height:100%;
+  pointer-events:none; z-index:1;
+}
+
+.hero-body {
+  position:relative; z-index:4;
+  padding:90px 0 140px;
+  max-width:640px;
+}
+
+.h-eyebrow {
+  display:inline-flex; align-items:center; gap:9px;
+  font-family:var(--mono); font-size:11.5px; font-weight:500;
+  color:rgba(255,255,255,.5); letter-spacing:.12em; text-transform:uppercase;
+  margin-bottom:30px;
+}
+.h-dot {
+  width:5px; height:5px; border-radius:50%;
+  background:var(--amb);
+  animation:pulse 2.2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.75)} }
 
 .hero-h1 {
-  font-family:var(--font-head);
-  font-size:clamp(2.6rem,5vw,4.2rem);
-  font-weight:800; line-height:1.1;
-  letter-spacing:-0.01em; color:var(--text);
-  margin-bottom:20px;
+  font-size:clamp(46px,5.8vw,82px);
+  font-weight:800; line-height:1.0; letter-spacing:-.036em;
+  color:#fff; margin-bottom:26px;
 }
-.hero-h1 em { font-style:italic; color:var(--primary); }
-.hero-h1 .gold { color:var(--gold); }
+.h1l { display:block; overflow:hidden; }
+.h1i { display:block; will-change:transform; }
+.h1-amb { color:var(--amb-h); }  /* only 1 accent word in amber */
 
 .hero-sub {
-  font-size:clamp(1rem,1.8vw,1.12rem);
-  color:var(--text-muted); margin-bottom:36px;
-  max-width:500px; line-height:1.8;
+  font-size:17px; line-height:1.85; color:var(--on-nv2);
+  max-width:490px; margin-bottom:36px;
+}
+.hero-sub strong { color:var(--on-nv); font-weight:600; }
+
+.hero-btns { display:flex; gap:10px; flex-wrap:wrap; }
+
+.btn-amb {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:13px 26px; border-radius:var(--r2);
+  background:var(--amb); color:#fff; font-size:14px; font-weight:700;
+  box-shadow:0 4px 22px rgba(180,83,9,.38);
+  transition:background .22s, transform .18s, box-shadow .22s; cursor:none;
+}
+.btn-amb:hover { background:var(--amb-h); transform:translateY(-2px); box-shadow:0 8px 32px rgba(180,83,9,.45); }
+
+.btn-outline-wht {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:12px 24px; border-radius:var(--r2);
+  border:1.5px solid rgba(255,255,255,.18); color:rgba(255,255,255,.75);
+  font-size:14px; font-weight:600;
+  transition:border-color .22s, color .22s, background .22s; cursor:none;
+}
+.btn-outline-wht:hover { border-color:rgba(255,255,255,.42); color:#fff; background:rgba(255,255,255,.05); }
+
+/* Hero stat strip */
+.h-stats {
+  margin-top:64px; padding-top:32px;
+  border-top:1px solid rgba(255,255,255,.1);
+  display:grid; grid-template-columns:repeat(4,1fr);
+}
+.hs { padding-right:24px; }
+.hs-n { font-size:28px; font-weight:800; color:#fff; letter-spacing:-.025em; line-height:1; margin-bottom:5px; }
+.hs-u { color:rgba(255,255,255,.45); font-size:18px; }
+.hs-l { font-family:var(--mono); font-size:10.5px; color:rgba(255,255,255,.35); letter-spacing:.1em; text-transform:uppercase; }
+
+/* ════════════════════════
+   TICKER — Deep navy strip, FULL WHITE text
+════════════════════════ */
+.ticker {
+  background:var(--navy-d);   /* #111C3E — 1 shade deeper than hero */
+  border-top:1px solid rgba(255,255,255,.06);
+  overflow:hidden; position:relative; padding:13px 0;
+}
+.tk-l,.tk-r { position:absolute; top:0; bottom:0; width:100px; z-index:1; pointer-events:none; }
+.tk-l { left:0;  background:linear-gradient(90deg,var(--navy-d),transparent); }
+.tk-r { right:0; background:linear-gradient(270deg,var(--navy-d),transparent); }
+.tk-track { display:flex; width:max-content; animation:tkscroll 38s linear infinite; }
+.tk-item {
+  display:flex; align-items:center; gap:20px; padding:0 24px;
+  font-family:var(--mono); font-size:11px; font-weight:500;
+  color:#FFFFFF;          /* ← FULL WHITE — clearly visible */
+  letter-spacing:.14em; text-transform:uppercase; white-space:nowrap;
+}
+.tk-dot { width:4px; height:4px; border-radius:50%; background:var(--amb); flex-shrink:0; }
+@keyframes tkscroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ════════════════════════
+   SECTION COMMON
+════════════════════════ */
+/* Section label — navy, not amber */
+.slbl {
+  display:inline-flex; align-items:center; gap:10px;
+  font-family:var(--mono); font-size:11px; font-weight:500;
+  color:var(--navy); opacity:.65; letter-spacing:.16em; text-transform:uppercase;
+  margin-bottom:16px;
+}
+.slbl::before { content:''; display:block; width:18px; height:1px; background:var(--navy); opacity:.5; }
+
+/* Section headings — DARK, not amber */
+.sh2 {
+  font-size:clamp(32px,4.2vw,58px); font-weight:800;
+  line-height:1.04; letter-spacing:-.032em;
+  color:var(--ink); margin-bottom:16px;        /* dark ink, professional */
+}
+.sh2-navy { color:var(--navy); }               /* navy emphasis span */
+.sh2-amb  { color:var(--amb);  }               /* amber — used MAX once per heading */
+
+.two-col { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:end; padding-bottom:52px; border-bottom:1px solid var(--brd); }
+.two-col-r { font-size:14.5px; color:var(--ink3); line-height:1.9; }
+.full-hdr { max-width:680px; }
+
+/* ════════════════════════
+   STATS BAR — White  (alignment fixed)
+════════════════════════ */
+.stats-bar { background:var(--pg); border-bottom:1px solid var(--brd); }
+.sg { display:grid; grid-template-columns:repeat(4,1fr); }
+.si {
+  padding:52px 40px;            /* consistent left+right padding — numbers align */
+  border-right:1px solid var(--brd);
+  transition:background .28s;
+  display:flex; flex-direction:column; justify-content:center;
+}
+.si:first-child { padding-left:0; }  /* flush with wrap edge */
+.si:last-child  { border-right:none; }
+.si:hover { background:var(--pg2); }
+.si-n {
+  font-size:clamp(40px,4.2vw,60px); font-weight:800;
+  letter-spacing:-.04em; line-height:1;
+  color:var(--navy);            /* navy number — authoritative */
+  margin-bottom:10px;
+  display:flex; align-items:baseline; gap:2px;
+}
+.si-u { color:var(--amb); font-size:72%; } /* amber unit symbol — %, s, × */
+.si-l {
+  font-family:var(--mono); font-size:10.5px; font-weight:500;
+  color:var(--ink3); letter-spacing:.08em; text-transform:uppercase;
+  line-height:1.4;
+}
+.si-s {
+  font-size:10.5px; color:var(--ink4);
+  font-family:var(--mono); margin-top:5px;
 }
 
-.hero-actions { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:44px; }
-
-.hero-trust { display:flex; align-items:center; gap:24px; flex-wrap:wrap; }
-.trust-item {
-  display:flex; align-items:center; gap:8px;
-  font-size:0.82rem; font-weight:700; color:var(--text-muted);
+/* ════════════════════════
+   PAIN POINTS — pg2
+════════════════════════ */
+.pain-sec { background:var(--pg2); padding:88px 0 0; position:relative; overflow:hidden; }
+.pain-bgtxt {
+  position:absolute; font-size:min(26vw,300px); font-weight:900;
+  color:transparent; -webkit-text-stroke:1px rgba(23,37,84,.05);
+  top:50%; left:50%; transform:translate(-50%,-48%);
+  pointer-events:none; user-select:none; z-index:0;
+  letter-spacing:-.04em; white-space:nowrap;
 }
-.trust-check {
-  width:20px; height:20px; border-radius:50%;
-  background:linear-gradient(135deg,#16A34A,#15803D);
-  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+.pain-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  position:relative; z-index:1;
+  border-left:1px solid var(--brd);
+  margin-top:52px;
 }
-.trust-check svg { width:11px; height:11px; stroke:#fff; stroke-width:2.5; fill:none; }
-
-/* Hero visual */
-.hero-visual { position:relative; display:flex; justify-content:center; align-items:center; }
-.hero-card {
-  background:#fff;
-  border-radius:var(--r-lg);
-  box-shadow:0 24px 80px rgba(15,23,42,0.14), 0 4px 12px rgba(30,58,138,0.08);
-  overflow:hidden;
-  transform:perspective(1000px) rotateY(-6deg) rotateX(3deg);
-  transition:transform 0.6s ease;
-  width:100%; max-width:480px;
+.pc-wrap {
+  padding:28px 24px;
+  border-right:1px solid var(--brd);
+  border-bottom:1px solid var(--brd);
+  background:var(--pg); position:relative; overflow:hidden;
+  transition:box-shadow .28s, transform .28s;
 }
-.hero-card:hover { transform:perspective(1000px) rotateY(-3deg) rotateX(1.5deg); }
-
-.card-header {
-  background:linear-gradient(135deg,var(--primary),var(--primary-l));
-  padding:20px 24px;
-  display:flex; align-items:center; gap:12px;
+.pc-wrap:hover { box-shadow:0 6px 32px rgba(23,37,84,.12); transform:translateY(-2px); z-index:2; }
+.pc-wrap::after { /* bottom navy accent line */
+  content:''; position:absolute; bottom:0; left:0; right:0; height:2px;
+  background:var(--navy); transform:scaleX(0); transform-origin:left;
+  transition:transform .38s var(--ease);
 }
-.card-header-icon {
-  width:40px; height:40px; border-radius:8px;
-  background:rgba(255,255,255,0.12);
+.pc-wrap:hover::after { transform:scaleX(1); }
+.pc-idx { font-family:var(--mono); font-size:10px; color:var(--ink4); letter-spacing:.12em; margin-bottom:13px; }
+.pc-ico {
+  width:32px; height:32px; border-radius:var(--r);
   display:flex; align-items:center; justify-content:center;
+  background:var(--navy-06); border:1px solid var(--brd);
+  margin-bottom:11px;
 }
-.card-header-icon svg { width:20px; height:20px; stroke:#fff; stroke-width:1.8; fill:none; }
-.card-header-text { color:#fff; }
-.card-header-text .card-title { font-family:var(--font-head); font-size:1rem; font-weight:700; }
-.card-header-text .card-sub { font-size:0.75rem; opacity:0.75; margin-top:2px; }
+.pc-ico svg { width:14px; height:14px; stroke:var(--navy); stroke-width:1.9; fill:none; }
+.pc-t { font-size:14.5px; font-weight:700; color:var(--ink); margin-bottom:7px; line-height:1.3; }
+.pc-b { font-size:13px; color:var(--ink3); line-height:1.75; margin-bottom:10px; }
+.pc-pill {
+  display:inline-block; font-family:var(--mono); font-size:10px; font-weight:500;
+  padding:2px 8px; border-radius:99px; letter-spacing:.03em;
+  background:var(--navy-10); color:var(--navy);
+}
+/* Red variant for urgency pills */
+.pc-pill.red { background:var(--red-bg); color:var(--red); }
 
-.card-body { padding:20px 24px; }
-.card-metric-row {
-  display:grid; grid-template-columns:1fr 1fr 1fr;
-  gap:10px; margin-bottom:16px;
+/* ════════════════════════
+   SYSTEM — White
+════════════════════════ */
+.sys-sec { background:var(--pg); padding:88px 0; }
+.sys-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  border:1px solid var(--brd); border-radius:var(--r4);
+  overflow:hidden; margin-top:52px;
 }
-.card-metric {
-  background:var(--bg); border-radius:var(--r-sm);
-  padding:12px 8px; text-align:center;
-  border:1px solid var(--border);
+.sysc {
+  padding:36px 32px; border-right:1px solid var(--brd);
+  background:var(--pg); position:relative; overflow:hidden;
+  transition:background .28s;
 }
-.card-metric-num {
-  font-family:var(--font-head); font-size:1.15rem;
-  font-weight:700; color:var(--primary); line-height:1;
+.sysc:last-child { border-right:none; }
+.sysc:hover { background:var(--pg2); }
+.sysc::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg,var(--navy),transparent);
+  transform:scaleX(0); transform-origin:left;
+  transition:transform .45s var(--ease);
 }
-.card-metric-lbl { font-size:0.64rem; color:var(--text-muted); margin-top:3px; }
-
-.card-pipeline { margin-bottom:16px; }
-.pipeline-label {
-  font-size:0.75rem; font-weight:700; color:var(--text-muted);
-  text-transform:uppercase; letter-spacing:0.1em; margin-bottom:8px;
-}
-.pipeline-bar-wrap { background:var(--bg); border-radius:var(--r-pill); height:8px; overflow:hidden; margin-bottom:6px; }
-.pipeline-bar { height:100%; border-radius:var(--r-pill); }
-.bar-n { background:linear-gradient(90deg,var(--primary),var(--primary-l)); width:72%; }
-.bar-q { background:linear-gradient(90deg,var(--gold),var(--gold-l)); width:48%; }
-.bar-c { background:linear-gradient(90deg,#16A34A,#22C55E); width:31%; }
-.pipeline-row { display:flex; justify-content:space-between; align-items:center; font-size:0.72rem; color:var(--text-muted); }
-
-.card-alert {
-  background:var(--gold-pale); border:1px solid rgba(180,83,9,0.2);
-  border-radius:var(--r-sm); padding:10px 14px;
-  display:flex; align-items:center; gap:10px; font-size:0.8rem;
-}
-.alert-icon { width:18px; height:18px; stroke:var(--gold); stroke-width:2; fill:none; flex-shrink:0; }
-.alert-text { color:var(--gold); font-weight:700; }
-.alert-sub { color:var(--text-muted); font-size:0.72rem; }
-
-/* Floating badges */
-.float-badge {
-  position:absolute; background:#fff; border-radius:var(--r-md);
-  padding:10px 14px; box-shadow:0 6px 28px rgba(15,23,42,0.14);
-  border:1px solid var(--border); display:flex; align-items:center;
-  gap:10px; font-family:var(--font-body); font-size:0.78rem; font-weight:700;
-  animation:floatBadge 3.5s ease-in-out infinite; white-space:nowrap; z-index:2;
-}
-.float-badge-1 { bottom:-18px; left:-28px; animation-delay:0s; }
-.float-badge-2 { top:16px; right:-22px; animation-delay:1.8s; }
-@keyframes floatBadge { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
-.badge-icon {
-  width:30px; height:30px; border-radius:7px;
+.sysc:hover::before { transform:scaleX(1); }
+.sysc-n { font-family:var(--mono); font-size:10px; color:var(--ink4); letter-spacing:.15em; margin-bottom:16px; }
+.sysc-ico {
+  width:40px; height:40px; border-radius:var(--r);
   display:flex; align-items:center; justify-content:center;
+  border:1px solid var(--brd); background:var(--pg2); margin-bottom:14px;
 }
-.bi-green { background:#DCFCE7; }
-.bi-gold  { background:#FEF3C7; }
-.badge-sub { font-weight:400; color:var(--text-muted); font-size:0.68rem; display:block; margin-top:1px; }
-
-/* ── MARQUEE ──────────────────────────────────────── */
-.marquee-section {
-  background:var(--bg-dark); padding:18px 0; overflow:hidden; position:relative;
-}
-.marquee-fade {
-  position:absolute; top:0; bottom:0; width:200px; z-index:1;
-  pointer-events:none;
-}
-.marquee-fade.left { left:0; background:linear-gradient(90deg,var(--bg-dark),transparent); }
-.marquee-fade.right { right:0; background:linear-gradient(90deg,transparent,var(--bg-dark)); }
-.marquee-track {
-  display:flex; gap:56px; animation:marquee 28s linear infinite; width:max-content;
-}
-.marquee-item {
-  display:flex; align-items:center; gap:10px;
-  color:rgba(255,255,255,0.5); font-size:0.85rem; font-weight:700;
-  white-space:nowrap; text-transform:uppercase; letter-spacing:0.08em;
-}
-.marquee-sep { color:var(--gold); font-size:1.2rem; }
-@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
-
-/* ── SECTION BASE ─────────────────────────────────── */
-.section {
-  padding:96px 0;
-  width:100vw;
-  margin-left:calc(-50vw + 50%);
-}
-.section-inner {
-  padding:0 max(48px, calc((100vw - 1240px)/2 + 48px));
-}
-.section-white  { background:var(--bg-white); }
-.section-light  { background:var(--bg); }
-.section-slate  { background:var(--bg-section); }
-.section-dark   { background:var(--bg-dark);  color:#fff; }
-.section-navy   { background:var(--bg-navy);  color:#fff; }
-.section-dark2  { background:var(--bg-dark2); color:#fff; }
-
-.section-eyebrow {
-  display:inline-block;
-  font-family:var(--font-body); font-size:0.75rem; font-weight:700;
-  letter-spacing:0.15em; text-transform:uppercase;
-  color:var(--primary); background:rgba(30,58,138,0.07);
-  border:1px solid rgba(30,58,138,0.15); border-radius:var(--r-pill);
-  padding:5px 14px; margin-bottom:18px;
-}
-.section-dark .section-eyebrow, .section-navy .section-eyebrow, .section-dark2 .section-eyebrow {
-  color:#C7D2FE; background:rgba(199,210,254,0.1); border-color:rgba(199,210,254,0.2);
-}
-
-.section-h2 {
-  font-family:var(--font-head);
-  font-size:clamp(1.9rem,3.5vw,2.9rem);
-  font-weight:700; line-height:1.18; color:var(--text); margin-bottom:14px;
-}
-.section-dark .section-h2,.section-navy .section-h2,.section-dark2 .section-h2 { color:#fff; }
-.section-h2 .accent  { color:var(--primary); }
-.section-h2 .accent-gold { color:var(--gold); }
-.section-dark .section-h2 .accent { color:#93C5FD; }
-
-.section-sub {
-  font-size:clamp(0.95rem,1.5vw,1.08rem);
-  color:var(--text-muted); max-width:580px; line-height:1.8;
-}
-.section-dark .section-sub,.section-navy .section-sub { color:rgba(199,210,254,0.75); }
-.section-dark2 .section-sub { color:rgba(148,163,184,0.85); }
-
-.section-header { margin-bottom:52px; }
-.section-header.centered { text-align:center; }
-.section-header.centered .section-sub { margin:0 auto; }
-
-/* ── PROBLEM SECTION ──────────────────────────────── */
-.problems-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
-.problem-card {
-  background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.07);
-  border-radius:var(--r-lg); padding:28px 24px; transition:var(--transition); cursor:default;
-  position:relative; overflow:hidden;
-}
-.problem-card::before {
-  content:''; position:absolute; top:0; left:0; right:0; height:2px;
-  opacity:0; transition:var(--transition);
-}
-.problem-card.p-red::before   { background:linear-gradient(90deg,#EF4444,#F87171); }
-.problem-card.p-gold::before  { background:linear-gradient(90deg,var(--gold),var(--gold-l)); }
-.problem-card.p-blue::before  { background:linear-gradient(90deg,#60A5FA,#93C5FD); }
-.problem-card:hover { background:rgba(255,255,255,0.08); transform:translateY(-4px); }
-.problem-card:hover::before { opacity:1; }
-
-.problem-icon {
-  width:48px; height:48px; border-radius:var(--r-md);
-  display:flex; align-items:center; justify-content:center; margin-bottom:18px;
-}
-.pi-red    { background:rgba(239,68,68,0.12); }
-.pi-gold   { background:rgba(180,83,9,0.12); }
-.pi-blue   { background:rgba(96,165,250,0.12); }
-.pi-green  { background:rgba(22,163,74,0.12); }
-.pi-purple { background:rgba(139,92,246,0.12); }
-.pi-slate  { background:rgba(100,116,139,0.12); }
-.problem-icon svg { width:22px; height:22px; }
-.pi-red svg    { stroke:#F87171; stroke-width:1.8; fill:none; }
-.pi-gold svg   { stroke:#D97706; stroke-width:1.8; fill:none; }
-.pi-blue svg   { stroke:#60A5FA; stroke-width:1.8; fill:none; }
-.pi-green svg  { stroke:#4ADE80; stroke-width:1.8; fill:none; }
-.pi-purple svg { stroke:#A78BFA; stroke-width:1.8; fill:none; }
-.pi-slate svg  { stroke:#94A3B8; stroke-width:1.8; fill:none; }
-
-.problem-h3 { font-family:var(--font-head); font-size:1.05rem; font-weight:700; color:#fff; margin-bottom:8px; }
-.problem-p  { font-size:0.86rem; color:rgba(148,163,184,0.85); line-height:1.7; margin-bottom:12px; }
-.problem-stat {
-  display:inline-block; font-size:0.75rem; font-weight:700;
-  border-radius:var(--r-pill); padding:4px 12px;
-}
-.ps-red    { color:#FCA5A5; background:rgba(239,68,68,0.1); }
-.ps-gold   { color:#FCD34D; background:rgba(180,83,9,0.12); }
-.ps-blue   { color:#93C5FD; background:rgba(96,165,250,0.1); }
-.ps-green  { color:#86EFAC; background:rgba(22,163,74,0.1); }
-.ps-purple { color:#C4B5FD; background:rgba(139,92,246,0.1); }
-
-/* ── SOLUTION / SERVICES ──────────────────────────── */
-.services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
-.service-card {
-  background:#fff; border:1.5px solid var(--border);
-  border-radius:var(--r-lg); padding:30px 26px;
-  transition:var(--transition); cursor:default; position:relative; overflow:hidden;
-}
-.service-card::after {
-  content:''; position:absolute; bottom:0; left:0; right:0; height:3px;
-  background:linear-gradient(90deg,var(--primary),var(--gold));
-  opacity:0; transition:var(--transition);
-}
-.service-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); border-color:var(--border-navy); }
-.service-card:hover::after { opacity:1; }
-
-.service-num {
-  font-family:var(--font-head); font-size:2.2rem; font-weight:700;
-  color:rgba(30,58,138,0.12); line-height:1; margin-bottom:14px;
-}
-.service-icon {
-  width:50px; height:50px; border-radius:var(--r-md);
-  background:linear-gradient(135deg,rgba(30,58,138,0.08),rgba(30,58,138,0.04));
-  border:1px solid rgba(30,58,138,0.12);
-  display:flex; align-items:center; justify-content:center; margin-bottom:16px;
-}
-.service-icon svg { width:24px; height:24px; stroke:var(--primary); stroke-width:1.7; fill:none; }
-.service-icon.si-gold { background:linear-gradient(135deg,rgba(180,83,9,0.08),rgba(180,83,9,0.04)); border-color:rgba(180,83,9,0.12); }
-.service-icon.si-gold svg { stroke:var(--gold); }
-
-.service-h3 { font-family:var(--font-head); font-size:1.1rem; font-weight:700; color:var(--text); margin-bottom:8px; }
-.service-tag {
-  display:inline-block; font-size:0.7rem; font-weight:700;
-  color:var(--primary); background:rgba(30,58,138,0.07);
-  border-radius:var(--r-pill); padding:3px 10px;
-  letter-spacing:0.07em; text-transform:uppercase; margin-bottom:10px;
-}
-.service-p { font-size:0.86rem; color:var(--text-muted); line-height:1.7; margin-bottom:14px; }
-.service-features { list-style:none; display:flex; flex-direction:column; gap:6px; }
-.service-features li {
-  display:flex; align-items:flex-start; gap:8px;
-  font-size:0.82rem; color:var(--text-muted);
-}
-.service-features li::before {
-  content:'';
-  width:16px; height:16px; flex-shrink:0; margin-top:2px;
+.sysc-ico svg { width:17px; height:17px; stroke-width:1.6; fill:none; stroke:var(--navy); }
+.sysc-ico.amb-ico { background:var(--amb-10); border-color:rgba(180,83,9,.18); }
+.sysc-ico.amb-ico svg { stroke:var(--amb); }
+.sysc-tag { font-family:var(--mono); font-size:10px; color:var(--navy); letter-spacing:.12em; text-transform:uppercase; margin-bottom:5px; opacity:.7; }
+.sysc-t { font-size:19px; font-weight:700; color:var(--ink); margin-bottom:8px; }
+.sysc-b { font-size:13px; color:var(--ink3); line-height:1.85; margin-bottom:16px; }
+.feat-list { list-style:none; display:flex; flex-direction:column; gap:7px; }
+.feat-list li { display:flex; align-items:flex-start; gap:8px; font-size:13px; color:var(--ink3); line-height:1.45; }
+.feat-list li::before {
+  content:''; flex-shrink:0; width:13px; height:13px; margin-top:2px;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231E3A8A' stroke-width='2.5'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat;
 }
 
-/* ── HOW IT WORKS ─────────────────────────────────── */
-.steps-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; position:relative; }
-.steps-grid::before {
-  content:''; position:absolute; top:44px; left:16.66%; right:16.66%;
-  height:1px; background:linear-gradient(90deg,var(--border-navy),rgba(199,210,254,0.3));
-}
-.step-card { text-align:center; padding:28px 20px; }
-.step-num-wrap {
-  width:80px; height:80px; border-radius:50%; margin:0 auto 22px;
-  background:linear-gradient(135deg,var(--primary),var(--primary-l));
-  box-shadow:0 8px 28px rgba(30,58,138,0.30);
-  display:flex; align-items:center; justify-content:center; position:relative; z-index:1;
-}
-.step-num {
-  font-family:var(--font-head); font-size:1.8rem; font-weight:700; color:#fff;
-}
-.step-h3 { font-family:var(--font-head); font-size:1.08rem; font-weight:700; color:var(--text); margin-bottom:8px; }
-.step-p  { font-size:0.86rem; color:var(--text-muted); line-height:1.75; }
+/* CRM mini preview */
+.crm-mini { border:1px solid var(--brd); border-radius:var(--r); overflow:hidden; margin-top:16px; }
+.crm-bar  { background:var(--navy); padding:8px 11px; display:flex; align-items:center; gap:7px; }
+.crm-dots { display:flex; gap:4px; }
+.crm-dot  { width:6px; height:6px; border-radius:50%; }
+.cd-r{background:#EF4444}.cd-y{background:#EAB308}.cd-g{background:#22C55E}
+.crm-title { font-family:var(--mono); font-size:10px; color:rgba(255,255,255,.35); flex:1; text-align:center; }
+.crm-row   { display:flex; align-items:center; justify-content:space-between; padding:7px 11px; border-bottom:1px solid var(--brd2); font-size:11px; }
+.crm-row:last-child { border-bottom:none; }
+.crm-lbl { color:var(--ink3); font-family:var(--mono); }
+.crm-badge { font-size:10px; font-weight:600; padding:2px 7px; border-radius:99px; font-family:var(--mono); }
+.cb-n { background:var(--navy-10); color:var(--navy); }
+.cb-b { background:var(--grn-bg); color:var(--grn); }
+.cb-a { background:rgba(109,40,217,.08); color:#5B21B6; }
+.cb-s { background:var(--amb-10); color:var(--amb); }
 
-/* ── VS COMPARISON ────────────────────────────────── */
-.vs-table { width:100%; border-collapse:separate; border-spacing:0; border-radius:var(--r-lg); overflow:hidden; box-shadow:var(--shadow-md); }
-.vs-table th { padding:16px 20px; font-family:var(--font-body); font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; }
-.vs-table th:first-child { background:var(--bg-section); color:var(--text-muted); text-align:left; }
-.vs-table th.th-them { background:var(--bg-section); color:var(--text-muted); text-align:center; }
-.vs-table th.th-us   { background:var(--primary); color:#fff; text-align:center; }
-.vs-table td { padding:14px 20px; font-size:0.88rem; border-top:1px solid var(--border); }
-.vs-table td:first-child { color:var(--text); font-weight:600; background:#fff; }
-.vs-table td.td-them { text-align:center; color:var(--text-muted); background:#fff; }
-.vs-table td.td-us   { text-align:center; background:rgba(30,58,138,0.03); font-weight:700; color:var(--primary); }
-.vs-check { color:#16A34A; font-size:1.1rem; }
-.vs-cross { color:#DC2626; font-size:1rem; }
-.vs-partial { color:var(--gold); font-size:0.85rem; }
+/* ════════════════════════
+   VS TABLE — pg2
+════════════════════════ */
+.vs-sec { background:var(--pg2); padding:88px 0; }
+.vs-box { border:1px solid var(--brd); border-radius:var(--r4); overflow:hidden; margin-top:52px; }
+.vstbl  { width:100%; border-collapse:collapse; }
+.vstbl th { padding:14px 20px; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; }
+.vstbl th:first-child { background:var(--pg3); color:var(--ink4); text-align:left; }
+.vstbl th.th-other { background:var(--pg3); color:var(--ink4); text-align:center; }
+.vstbl th.th-us    { background:var(--navy); color:#fff; text-align:center; }
+.vstbl td { padding:12px 20px; font-size:13.5px; border-top:1px solid var(--brd2); }
+.vstbl td:first-child { color:var(--ink2); font-weight:500; background:var(--pg); }
+.vstbl td.td-o { text-align:center; color:var(--ink3); background:var(--pg); }
+.vstbl td.td-u { text-align:center; background:var(--navy-03); font-weight:700; color:var(--navy); }
+.vstbl tr:hover td { background:var(--pg2) !important; }
+.vc { color:var(--grn); font-weight:700; }
+.vx { color:var(--ink4); font-size:16px; }
+.vp { font-size:10px; font-weight:600; padding:2px 7px; border-radius:99px; font-family:var(--mono); background:var(--amb-10); color:var(--amb); }
 
-/* ── STATS ────────────────────────────────────────── */
-.stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
-.stat-card {
-  text-align:center; padding:36px 20px;
-  background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07);
-  border-radius:var(--r-lg); transition:var(--transition);
-}
-.stat-card:hover { background:rgba(255,255,255,0.07); transform:translateY(-4px); }
-.stat-num {
-  font-family:var(--font-head);
-  font-size:clamp(2.2rem,4vw,3rem);
-  font-weight:700; color:#fff; line-height:1; margin-bottom:6px;
-}
-.stat-num .s-gold { color:#FCD34D; }
-.stat-num .s-blue { color:#93C5FD; }
-.stat-label { font-size:0.82rem; font-weight:700; color:rgba(148,163,184,0.7); text-transform:uppercase; letter-spacing:0.08em; }
+/* ════════════════════════
+   PROCESS — White
+════════════════════════ */
+.proc-sec { background:var(--pg); padding:88px 0; border-top:1px solid var(--brd); }
+.proc-grid { display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--brd); border-radius:var(--r4); overflow:hidden; margin-top:52px; }
+.pstep { padding:44px 36px; border-right:1px solid var(--brd); background:var(--pg); transition:background .25s; }
+.pstep:last-child { border-right:none; }
+.pstep:hover { background:var(--pg2); }
+.pstep-n { font-size:56px; font-weight:800; color:rgba(30,58,138,.08); letter-spacing:-.04em; line-height:1; margin-bottom:20px; font-family:var(--mono); }
+.pstep-t { font-size:19px; font-weight:700; color:var(--navy); margin-bottom:9px; }
+.pstep-b { font-size:13.5px; color:var(--ink3); line-height:1.85; }
+.pstep-d { display:inline-flex; align-items:center; gap:6px; margin-top:18px; font-family:var(--mono); font-size:10.5px; color:var(--ink4); letter-spacing:.08em; }
+.pstep-d::before { content:''; display:block; width:5px; height:5px; border-radius:50%; background:var(--navy); opacity:.4; }
 
-/* ── PRICING ──────────────────────────────────────── */
-.pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; align-items:start; }
-.price-card {
-  background:#fff; border:1.5px solid var(--border);
-  border-radius:var(--r-xl); padding:36px 28px;
-  position:relative; transition:var(--transition);
-}
-.price-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); }
-.price-card.featured {
-  border-color:var(--primary);
-  box-shadow:0 0 0 4px rgba(30,58,138,0.08),var(--shadow-lg);
-  transform:scale(1.03);
-}
-.price-card.featured:hover { transform:scale(1.03) translateY(-6px); }
-.featured-badge {
-  position:absolute; top:-14px; left:50%; transform:translateX(-50%);
-  background:linear-gradient(135deg,var(--primary),var(--primary-l));
-  color:#fff; font-family:var(--font-body); font-size:0.72rem; font-weight:700;
-  padding:5px 18px; border-radius:var(--r-pill); white-space:nowrap;
-  letter-spacing:0.08em; text-transform:uppercase;
-}
-.price-plan {
-  font-family:var(--font-body); font-size:0.75rem; font-weight:700;
-  letter-spacing:0.12em; text-transform:uppercase; color:var(--text-muted); margin-bottom:6px;
-}
-.price-for {
-  font-size:0.78rem; color:var(--text-light); margin-bottom:20px;
-}
-.price-setup {
-  display:inline-block; background:var(--gold-pale);
-  border:1px solid rgba(180,83,9,0.2); border-radius:var(--r-pill);
-  font-size:0.72rem; font-weight:700; color:var(--gold);
-  padding:3px 10px; margin-bottom:12px;
-}
-.price-amount {
-  font-family:var(--font-head);
-  font-size:clamp(2.2rem,4vw,2.8rem);
-  font-weight:700; color:var(--text); line-height:1; margin-bottom:2px;
-}
-.price-amount sup { font-size:1.1rem; vertical-align:super; color:var(--text-muted); margin-right:2px; }
-.price-period { font-size:0.8rem; color:var(--text-muted); margin-bottom:24px; }
-.price-divider { height:1px; background:var(--border); margin:20px 0; }
-.price-features { list-style:none; display:flex; flex-direction:column; gap:10px; margin-bottom:28px; }
-.price-features li {
-  display:flex; align-items:flex-start; gap:10px;
-  font-size:0.85rem; color:var(--text-muted); line-height:1.5;
-}
-.pf-check {
-  width:18px; height:18px; border-radius:50%; background:#DCFCE7;
-  display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px;
-}
-.pf-check svg { width:10px; height:10px; stroke:#16A34A; stroke-width:2.5; fill:none; }
-.price-card.featured .pf-check { background:rgba(30,58,138,0.1); }
-.price-card.featured .pf-check svg { stroke:var(--primary); }
-.btn-price { width:100%; justify-content:center; }
+/* ════════════════════════
+   PRICING — pg2
+════════════════════════ */
+.price-sec { background:var(--pg2); padding:88px 0; }
+.price-grid { display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--brd); border-radius:var(--r4); overflow:hidden; margin-top:52px; }
+.pcard { padding:36px 32px; border-right:1px solid var(--brd); background:var(--pg); display:flex; flex-direction:column; transition:background .25s; }
+.pcard:last-child { border-right:none; }
+.pcard.std:hover { background:var(--pg2); }
+.pcard.feat { background:var(--navy); border-right-color:rgba(255,255,255,.1); }
 
-/* ── TESTIMONIALS ─────────────────────────────────── */
-.testimonials-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
-.test-card {
-  background:#fff; border:1.5px solid var(--border);
-  border-radius:var(--r-lg); padding:28px 24px; transition:var(--transition);
-}
-.test-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-md); border-color:var(--border-navy); }
-.test-stars { display:flex; gap:3px; margin-bottom:14px; }
-.test-stars svg { width:15px; height:15px; fill:#F59E0B; }
-.test-quote { font-family:var(--font-head); font-size:1rem; font-style:italic; color:var(--text-muted); line-height:1.75; margin-bottom:20px; }
-.test-author { display:flex; align-items:center; gap:12px; }
-.test-avatar {
-  width:42px; height:42px; border-radius:50%;
-  display:flex; align-items:center; justify-content:center;
-  font-family:var(--font-head); font-size:0.95rem; font-weight:700; color:#fff; flex-shrink:0;
-}
-.av-1 { background:linear-gradient(135deg,var(--primary),var(--primary-l)); }
-.av-2 { background:linear-gradient(135deg,#7C3AED,#8B5CF6); }
-.av-3 { background:linear-gradient(135deg,var(--gold),var(--gold-l)); }
-.test-name { font-family:var(--font-head); font-size:0.92rem; font-weight:700; color:var(--text); }
-.test-firm { font-size:0.75rem; color:var(--text-muted); }
+.pcard-tier { font-family:var(--mono); font-size:11px; letter-spacing:.15em; text-transform:uppercase; color:var(--ink4); margin-bottom:5px; }
+.pcard.feat .pcard-tier { color:var(--on-nv3); }
 
-/* ── FAQ ──────────────────────────────────────────── */
-.faq-list { max-width:740px; margin:0 auto; display:flex; flex-direction:column; gap:10px; }
-.faq-item {
-  background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07);
-  border-radius:var(--r-md); overflow:hidden; transition:var(--transition);
+.pcard-for { font-size:13px; color:var(--ink4); margin-bottom:18px; }
+.pcard.feat .pcard-for { color:var(--on-nv2); }
+
+.pcard-badge {
+  display:inline-flex; align-items:center; font-family:var(--mono); font-size:10.5px;
+  background:var(--amb-10); border:1px solid rgba(180,83,9,.16);
+  color:var(--amb); border-radius:99px; padding:3px 10px; margin-bottom:14px;
 }
-.faq-item.open { border-color:rgba(199,210,254,0.25); background:rgba(255,255,255,0.06); }
+.pcard.feat .pcard-badge { background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.15); color:rgba(255,255,255,.7); }
+
+.pcard-price { display:flex; align-items:flex-end; gap:3px; margin-bottom:4px; }
+.pcard-cur { font-size:16px; font-weight:500; color:var(--ink4); padding-bottom:10px; }
+.pcard.feat .pcard-cur { color:var(--on-nv3); }
+.pcard-amt { font-size:58px; font-weight:800; color:var(--navy); line-height:1; letter-spacing:-.04em; }
+.pcard.feat .pcard-amt { color:#fff; }
+.pcard-cus { font-size:28px; font-weight:800; color:var(--navy); line-height:1; letter-spacing:-.025em; padding-bottom:10px; }
+.pcard.feat .pcard-cus { color:#fff; }
+.pcard-per { font-family:var(--mono); font-size:11.5px; color:var(--ink4); margin-bottom:22px; }
+.pcard.feat .pcard-per { color:var(--on-nv3); }
+.pcard-div { height:1px; background:var(--brd); margin-bottom:16px; }
+.pcard.feat .pcard-div { background:rgba(255,255,255,.12); }
+
+.pcard-pop { display:inline-block; font-family:var(--mono); font-size:10px; background:rgba(255,255,255,.12); color:rgba(255,255,255,.75); border-radius:99px; padding:3px 9px; letter-spacing:.08em; margin-bottom:7px; }
+
+.pf-list { list-style:none; flex:1; display:flex; flex-direction:column; gap:8px; margin-bottom:22px; }
+.pf-list li { display:flex; align-items:flex-start; gap:8px; font-size:13px; color:var(--ink3); line-height:1.45; }
+.pcard.feat .pf-list li { color:rgba(255,255,255,.72); }
+.pf-ck {
+  flex-shrink:0; width:13px; height:13px; margin-top:2px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231E3A8A' stroke-width='2.5'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.pcard.feat .pf-ck {
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,.6)' stroke-width='2.5'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E");
+}
+
+.btn-pcard { display:flex; align-items:center; justify-content:center; width:100%; padding:13px; border-radius:var(--r2); font-size:13.5px; font-weight:700; cursor:none; transition:all .22s; }
+.bpc-amb   { background:var(--amb); color:#fff; box-shadow:0 3px 16px rgba(180,83,9,.22); }
+.bpc-amb:hover { background:var(--amb-h); box-shadow:0 6px 24px rgba(180,83,9,.32); transform:translateY(-1px); }
+.bpc-wht   { background:#fff; color:var(--navy); font-weight:800; }
+.bpc-wht:hover { background:rgba(255,255,255,.92); }
+.bpc-out   { background:transparent; color:var(--navy); border:1.5px solid var(--brd); }
+.bpc-out:hover { border-color:var(--navy); background:var(--navy-06); }
+
+/* ════════════════════════
+   TESTIMONIALS — White
+════════════════════════ */
+.test-sec { background:var(--pg); padding:88px 0; border-top:1px solid var(--brd); }
+.test-grid { display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--brd); border-radius:var(--r4); overflow:hidden; margin-top:52px; }
+.testc { padding:32px 28px; border-right:1px solid var(--brd); background:var(--pg); transition:background .25s; position:relative; }
+.testc:last-child { border-right:none; }
+.testc:hover { background:var(--pg2); }
+.testc::before { content:'\201C'; position:absolute; top:12px; right:16px; font-size:64px; line-height:1; color:rgba(30,58,138,.06); font-weight:700; pointer-events:none; }
+.test-stars { display:flex; gap:2px; margin-bottom:14px; }
+.test-stars svg { width:13px; height:13px; fill:#D97706; }  /* amber-warm stars */
+.test-q { font-size:14px; font-style:italic; color:var(--ink2); line-height:1.85; margin-bottom:20px; }
+.test-auth { display:flex; align-items:center; gap:10px; }
+.test-av { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; color:#fff; flex-shrink:0; }
+.av1 { background:linear-gradient(135deg,var(--navy),var(--navy-d)); }
+.av2 { background:linear-gradient(135deg,#4C1D95,#6D28D9); }
+.av3 { background:linear-gradient(135deg,var(--navy-d),#2563EB); }
+.test-name { font-size:13.5px; font-weight:700; color:var(--navy); }
+.test-firm { font-family:var(--mono); font-size:10.5px; color:var(--ink4); margin-top:2px; }
+
+/* ════════════════════════
+   FAQ — pg2
+════════════════════════ */
+.faq-sec { background:var(--pg2); padding:88px 0; border-top:1px solid var(--brd); }
+.faq-lay { display:grid; grid-template-columns:1fr 2fr; gap:80px; }
+.faq-lt h2 { font-size:clamp(24px,3vw,38px); font-weight:800; letter-spacing:-.025em; color:var(--ink); margin-bottom:12px; }
+.faq-lt h2 span { color:var(--navy); }
+.faq-lt p  { font-size:13.5px; color:var(--ink3); line-height:1.85; }
+.faq-lt a  { color:var(--amb); text-decoration:underline; text-underline-offset:3px; }
+.faq-list  { display:flex; flex-direction:column; }
+.faq-item  { border-bottom:1px solid var(--brd); }
+.faq-item:first-child { border-top:1px solid var(--brd); }
 .faq-q {
   display:flex; align-items:center; justify-content:space-between; gap:16px;
-  padding:20px 24px; cursor:pointer;
-  font-family:var(--font-head); font-size:1rem; font-weight:600; color:#fff;
-  user-select:none; transition:var(--transition);
+  padding:19px 0; width:100%;
+  background:none; border:none; cursor:none;
+  font-size:14.5px; font-weight:600; color:var(--ink); text-align:left;
+  transition:color .2s;
 }
-.faq-q:hover { color:#93C5FD; }
-.faq-arrow {
-  width:22px; height:22px; border-radius:50%;
-  background:rgba(255,255,255,0.06);
-  display:flex; align-items:center; justify-content:center; flex-shrink:0;
-  transition:transform 0.3s ease;
+.faq-q:hover { color:var(--navy); }
+.faq-item.open .faq-q { color:var(--navy); }
+.faq-ico {
+  width:22px; height:22px; flex-shrink:0; border-radius:50%;
+  border:1px solid var(--brd); display:flex; align-items:center; justify-content:center;
+  transition:transform .35s var(--ease), background .25s, border-color .25s;
 }
-.faq-item.open .faq-arrow { transform:rotate(180deg); }
-.faq-arrow svg { width:12px; height:12px; stroke:rgba(255,255,255,0.5); stroke-width:2; fill:none; }
-.faq-a { max-height:0; overflow:hidden; transition:max-height 0.4s ease,padding 0.3s ease; padding:0 24px; }
-.faq-item.open .faq-a { max-height:300px; padding:0 24px 20px; }
-.faq-a p { font-size:0.87rem; color:rgba(148,163,184,0.85); line-height:1.8; }
+.faq-ico svg { width:10px; height:10px; stroke:var(--ink4); stroke-width:2; fill:none; }
+.faq-item.open .faq-ico { transform:rotate(180deg); background:var(--navy-10); border-color:var(--brd); }
+.faq-item.open .faq-ico svg { stroke:var(--navy); }
+.faq-body { max-height:0; overflow:hidden; transition:max-height .48s var(--ease); }
+.faq-item.open .faq-body { max-height:240px; }
+.faq-body p { padding:0 0 18px; font-size:13.5px; color:var(--ink3); line-height:1.9; }
 
-/* ── LEAD FORM ────────────────────────────────────── */
-.form-section {
-  background:linear-gradient(135deg,var(--primary) 0%,#1E40AF 50%,#1E3A8A 100%);
-  position:relative; overflow:hidden;
-}
-.form-section::before {
-  content:''; position:absolute;
-  width:700px; height:700px; border-radius:50%;
-  background:rgba(255,255,255,0.03); top:-250px; right:-150px;
-}
-.form-section::after {
-  content:''; position:absolute;
-  width:400px; height:400px; border-radius:50%;
-  background:rgba(180,83,9,0.07); bottom:-100px; left:-80px;
-}
-.form-grid {
-  display:grid; grid-template-columns:1fr 1fr;
-  gap:72px; align-items:center; position:relative; z-index:1;
-}
-.form-left .section-h2 { color:#fff; }
-.form-left .section-sub { color:rgba(199,210,254,0.8); margin-top:12px; }
-.form-perks { list-style:none; display:flex; flex-direction:column; gap:12px; margin-top:28px; }
-.form-perks li {
-  display:flex; align-items:center; gap:12px;
-  font-size:0.88rem; font-weight:600; color:rgba(199,210,254,0.85);
-}
-.form-perks li::before {
-  content:''; display:block; width:18px; height:18px; flex-shrink:0;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2393C5FD' stroke-width='2.5'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat;
+/* ════════════════════════
+   FORM — Navy
+════════════════════════ */
+.form-sec { background:var(--navy); padding:88px 0; }
+.form-lay { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+.form-lbl2 { font-family:var(--mono); font-size:11px; color:rgba(255,255,255,.35); letter-spacing:.16em; text-transform:uppercase; margin-bottom:14px; }
+.form-h2   { font-size:clamp(28px,3.8vw,52px); font-weight:800; line-height:1.05; letter-spacing:-.025em; color:#fff; margin-bottom:18px; }
+.form-h2 span { color:var(--amb-h); }
+.form-sub  { font-size:14.5px; color:var(--on-nv2); line-height:1.85; margin-bottom:26px; }
+.form-perks { list-style:none; display:flex; flex-direction:column; gap:9px; }
+.form-perks li { display:flex; align-items:flex-start; gap:9px; font-size:13.5px; color:var(--on-nv2); line-height:1.5; }
+.fpi {
+  flex-shrink:0; width:15px; height:15px; margin-top:2px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D97706' stroke-width='2.5'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat;
 }
 
-.lead-form {
-  background:#fff; border-radius:var(--r-xl);
-  padding:36px; box-shadow:0 24px 80px rgba(0,0,0,0.22);
+.fcard { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:var(--r4); padding:34px; position:relative; overflow:hidden; }
+.fcard::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--amb-h),var(--amb)); }
+.fcard-t { font-size:17px; font-weight:700; color:#fff; margin-bottom:3px; }
+.fcard-s { font-family:var(--mono); font-size:10.5px; color:var(--on-nv3); margin-bottom:22px; letter-spacing:.06em; }
+.fg { display:flex; flex-direction:column; gap:4px; margin-bottom:11px; }
+.fg label { font-family:var(--mono); font-size:10.5px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:var(--on-nv3); }
+.fg input, .fg select, .fg textarea {
+  width:100%; padding:10px 13px;
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--r); font-family:var(--font); font-size:13.5px; color:#fff; outline:none;
+  transition:border-color .22s, background .22s, box-shadow .22s;
 }
-.form-title {
-  font-family:var(--font-head); font-size:1.4rem; font-weight:700;
-  color:var(--text); margin-bottom:4px;
+.fg input::placeholder { color:rgba(255,255,255,.22); }
+.fg input:focus, .fg select:focus, .fg textarea:focus {
+  border-color:rgba(217,119,6,.6);
+  background:rgba(180,83,9,.07);
+  box-shadow:0 0 0 3px rgba(180,83,9,.14);
 }
-.form-subtitle { font-size:0.82rem; color:var(--text-muted); margin-bottom:24px; }
-.form-group { display:flex; flex-direction:column; gap:5px; margin-bottom:14px; }
-.form-group label { font-family:var(--font-body); font-size:0.78rem; font-weight:700; color:var(--text); }
-.form-group input,.form-group select,.form-group textarea {
-  width:100%; padding:12px 14px; border:1.5px solid var(--border);
-  border-radius:var(--r-md); font-family:var(--font-body); font-size:0.88rem;
-  color:var(--text); background:var(--bg); transition:var(--transition); outline:none;
+.fg select { appearance:none; cursor:none; }
+.fg select option { background:var(--navy); }
+.fg textarea { resize:vertical; min-height:68px; }
+.fg-2col { display:grid; grid-template-columns:1fr 1fr; gap:11px; }
+.btn-form {
+  width:100%; padding:13px; margin-top:5px;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  border-radius:var(--r2); font-size:14px; font-weight:700;
+  background:var(--amb); color:#fff; cursor:none;
+  box-shadow:0 4px 22px rgba(180,83,9,.32);
+  transition:background .22s, transform .18s, box-shadow .22s;
 }
-.form-group input:focus,.form-group select:focus,.form-group textarea:focus {
-  border-color:var(--primary); background:#fff; box-shadow:0 0 0 3px rgba(30,58,138,0.08);
-}
-.form-group textarea { resize:vertical; min-height:80px; }
-.form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-.btn-submit { width:100%; justify-content:center; margin-top:6px; padding:15px; font-size:1rem; border-radius:var(--r-sm); }
-.form-note { text-align:center; margin-top:10px; font-size:0.73rem; color:var(--text-muted); }
-.form-note a { color:var(--primary); }
+.btn-form:hover { background:var(--amb-h); transform:translateY(-1px); box-shadow:0 6px 28px rgba(180,83,9,.42); }
+.fcard-note { text-align:center; margin-top:11px; font-family:var(--mono); font-size:10.5px; color:var(--on-nv3); line-height:1.8; }
+.fcard-note a { color:rgba(217,119,6,.5); transition:color .2s; }
+.fcard-note a:hover { color:var(--amb-h); }
 
-/* ── FOOTER ───────────────────────────────────────── */
-.footer { background:#060E1C; color:rgba(255,255,255,0.5); padding:60px 0 0; width:100vw; margin-left:calc(-50vw + 50%); }
-.footer-inner { padding:0 max(48px, calc((100vw - 1240px)/2 + 48px)); }
-.footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px; padding-bottom:40px; border-bottom:1px solid rgba(255,255,255,0.06); }
-.footer-logo {
-  font-family:var(--font-head); font-size:1.3rem; font-weight:700; color:#fff;
-  display:flex; align-items:center; gap:10px; margin-bottom:14px;
+/* ════════════════════════
+   FOOTER — Same #172554 as hero (consistent brand)
+════════════════════════ */
+.footer {
+  background:var(--navy);                   /* #172554 — same as hero */
+  border-top:1px solid rgba(255,255,255,.08);
+  padding:60px 0 0;
 }
-.footer-logo-icon { width:34px; height:34px; background:linear-gradient(135deg,var(--primary),var(--primary-l)); border-radius:8px; display:flex; align-items:center; justify-content:center; }
-.footer-logo-icon svg { width:16px; height:16px; stroke:#fff; stroke-width:2; fill:none; }
-.footer-desc { font-size:0.82rem; line-height:1.8; color:rgba(255,255,255,0.38); margin-bottom:18px; }
-.footer-contact { font-size:0.82rem; color:#93C5FD; font-weight:500; transition:var(--transition); }
-.footer-contact:hover { color:var(--primary-l); }
-.footer-col-title { font-family:var(--font-body); font-size:0.75rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#fff; margin-bottom:18px; }
-.footer-links { list-style:none; display:flex; flex-direction:column; gap:9px; }
-.footer-links a { font-size:0.82rem; color:rgba(255,255,255,0.4); transition:var(--transition); }
-.footer-links a:hover { color:#93C5FD; padding-left:4px; }
-.footer-bottom {
+.ft-grid {
+  display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:52px;
+  padding-bottom:48px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.ft-brand { display:flex; align-items:center; gap:9px; margin-bottom:14px; }
+.ft-ico img { height:26px; border-radius:6px; }
+.ft-wm img  { height:16px; }
+.ft-desc {
+  font-size:13px; line-height:1.9; max-width:270px; margin-bottom:14px;
+  color:rgba(255,255,255,.42);              /* readable on dark navy */
+}
+.ft-em {
+  font-family:var(--mono); font-size:11.5px;
+  color:rgba(180,83,9,.75);                 /* amber email link, visible */
+  transition:color .2s;
+}
+.ft-em:hover { color:var(--amb-h); }
+.ft-ch {
+  font-family:var(--mono); font-size:10px; letter-spacing:.14em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.35);              /* section headers in footer */
+  margin-bottom:14px;
+}
+.ft-links { list-style:none; display:flex; flex-direction:column; gap:10px; }
+.ft-links a {
+  font-size:13px;
+  color:rgba(255,255,255,.40);              /* visible but not competing */
+  transition:color .22s;
+}
+.ft-links a:hover { color:rgba(255,255,255,.85); }
+.ft-bot {
   display:flex; align-items:center; justify-content:space-between;
-  padding:22px 0; font-size:0.77rem; gap:16px; flex-wrap:wrap;
+  padding:18px 0; flex-wrap:wrap; gap:10px;
+  font-family:var(--mono); font-size:10.5px;
+  color:rgba(255,255,255,.20);
 }
-.footer-markets { display:flex; gap:16px; color:rgba(255,255,255,0.3); }
 
-/* ── SCROLL REVEAL ────────────────────────────────── */
-.reveal { opacity:0; transform:translateY(36px); transition:opacity 0.65s ease,transform 0.65s ease; }
-.reveal.visible { opacity:1; transform:translateY(0); }
-.reveal-delay-1 { transition-delay:0.1s; }
-.reveal-delay-2 { transition-delay:0.2s; }
-.reveal-delay-3 { transition-delay:0.3s; }
+/* Mobile sticky CTA */
+.mob-cta {
+  display:none; position:fixed; bottom:0; left:0; right:0; z-index:500;
+  padding:12px 20px;
+  background:rgba(23,37,84,.97);            /* #172554 with opacity */
+  backdrop-filter:blur(16px);
+  border-top:1px solid rgba(255,255,255,.08);
+}
 
-/* ── MOBILE STICKY CTA ────────────────────────────── */
-.mobile-cta-bar { display:none; position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid var(--border); padding:12px 20px; z-index:999; box-shadow:0 -4px 20px rgba(15,23,42,0.10); }
-.mobile-cta-bar .btn { width:100%; justify-content:center; }
-
-/* ── RESPONSIVE ───────────────────────────────────── */
+/* ════════════════════════
+   RESPONSIVE
+════════════════════════ */
 @media(max-width:1024px){
-  .container{padding:0 32px;}
-  .navbar{width:calc(100% - 32px);}
-  .hero-grid{gap:40px;}
-  .problems-grid{grid-template-columns:1fr 1fr;}
-  .services-grid{grid-template-columns:1fr 1fr;}
-  .pricing-grid{grid-template-columns:1fr 1fr;}
-  .testimonials-grid{grid-template-columns:1fr 1fr;}
-  .stats-grid{grid-template-columns:1fr 1fr;}
-  .footer-grid{grid-template-columns:1fr 1fr;gap:28px;}
+  .two-col { grid-template-columns:1fr; gap:20px; }
+  .pain-grid, .sys-grid, .proc-grid, .price-grid, .test-grid { grid-template-columns:1fr; }
+  .pain-grid { border-left:none; }
+  .pc-wrap  { border-right:none; border-left:1px solid var(--brd); }
+  .sysc, .pstep, .pcard, .testc { border-right:none; border-bottom:1px solid var(--brd); }
+  .sysc:last-child, .pstep:last-child, .pcard:last-child, .testc:last-child { border-bottom:none; }
+  .pcard.feat { border-bottom:1px solid rgba(255,255,255,.1); }
+  .faq-lay { grid-template-columns:1fr; }
+  .form-lay { grid-template-columns:1fr; }
+  .h-stats { grid-template-columns:repeat(2,1fr); }
+  #hcanvas { width:100%; opacity:.25; }
 }
 @media(max-width:768px){
-  .section{padding:68px 0;}
-  .section-inner{padding:0 20px;}
-  .nav-links,.nav-cta{display:none;}
-  .nav-hamburger{display:flex;}
-  .navbar{padding:13px 20px;}
-  .hero{padding:110px 0 72px;}
-  .hero-grid{grid-template-columns:1fr;}
-  .hero-visual{display:none;}
-  .hero-actions .btn{width:100%;justify-content:center;}
-  .hero-trust{gap:14px;}
-  .problems-grid{grid-template-columns:1fr;}
-  .services-grid{grid-template-columns:1fr;}
-  .steps-grid{grid-template-columns:1fr;}
-  .steps-grid::before{display:none;}
-  .stats-grid{grid-template-columns:1fr 1fr;}
-  .pricing-grid{grid-template-columns:1fr;}
-  .price-card.featured{transform:none;}
-  .testimonials-grid{grid-template-columns:1fr;}
-  .form-grid{grid-template-columns:1fr;gap:36px;}
-  .form-row{grid-template-columns:1fr;}
-  .footer-grid{grid-template-columns:1fr;gap:24px;}
-  .footer-bottom{flex-direction:column;text-align:center;}
-  .mobile-cta-bar{display:block;}
-  body{padding-bottom:76px;}
-  .float-badge{display:none;}
-  .hero-card{transform:none;}
-  .vs-table{font-size:0.8rem;}
-  .vs-table th,.vs-table td{padding:10px 12px;}
+  .nav-links, .nb-ghost { display:none; }
+  .nav-ham { display:flex; }
+  .mob-cta { display:block; }
+  body { padding-bottom:68px; }
+  .sg { grid-template-columns:1fr 1fr; }
+  .si:nth-child(even){ border-right:none; }
+  .ft-grid { grid-template-columns:1fr 1fr; }
+  #cdot, #cring { display:none; }
+  body { cursor:auto; }
+  a, button { cursor:pointer; }
 }
-@media(max-width:480px){
-  .hero-h1{font-size:2.2rem;}
-  .stats-grid{grid-template-columns:1fr 1fr;}
-  .lead-form{padding:24px 18px;}
+@media(max-width:500px){
+  .ft-grid { grid-template-columns:1fr; }
+  .sg { grid-template-columns:1fr; }
+  .si { border-right:none; }
+  .fg-2col { grid-template-columns:1fr; }
 }
 </style>
 </head>
 <body>
 
-<!-- ===== NAVBAR ===== -->
-<nav class="navbar" id="navbar">
-  <div class="nav-logo">
-    <div class="nav-logo-icon">
-      <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<div id="cdot" aria-hidden="true"></div>
+<div id="cring" aria-hidden="true"></div>
+<div id="sprog" aria-hidden="true"><div id="sprog-bar"></div></div>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="/" class="nav-logo" aria-label="Rapid Digitals Home">
+      <!-- Icon: white on hero, coloured on scroll -->
+      <div class="nlg-ic" aria-hidden="true">
+        <img src="RD-Lawyers-Icon copy.png" class="logo-wht" alt="">
+        <img src="RD-Lawyers-Icon.png"      class="logo-col" alt="">
+      </div>
+      <!-- Wordmark: white on hero, coloured on scroll -->
+      <div class="nlg-wm">
+        <img src="RD-Lawyers-Text copy.png" class="logo-wht" alt="Rapid Digitals">
+        <img src="RD-Lawyers-Text.png"      class="logo-col" alt="">
+      </div>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="#pain">The Problem</a></li>
+      <li><a href="#system">System</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="nav-acts">
+      <button class="nb-ghost" onclick="lenisST('#contact')">Talk to Us</button>
+      <button class="nb-fill" onclick="lenisST('#contact')">Free Audit →</button>
     </div>
-    <span><span class="logo-rapid">Rapid</span><span class="logo-law"> Digitals</span></span>
-  </div>
-  <ul class="nav-links">
-    <li><a href="#problems">Pain Points</a></li>
-    <li><a href="#services">Our System</a></li>
-    <li><a href="#pricing">Pricing</a></li>
-    <li><a href="#faq">FAQ</a></li>
-  </ul>
-  <div class="nav-cta">
-    <a href="#contact" class="btn btn-gold btn-nav">Book Free Audit →</a>
-  </div>
-  <div class="nav-hamburger" id="hamburger">
-    <span></span><span></span><span></span>
+    <button class="nav-ham" id="mBtn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
 
-<!-- ===== HERO ===== -->
-<section class="hero">
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-  <div class="container">
-    <div class="hero-grid">
-      <div class="hero-content">
-        <div class="hero-eyebrow">
-          <span class="eyebrow-dot"></span>
-          Serving Law Firms in Canada &amp; Australia
-        </div>
-        <h1 class="hero-h1">
-          Your Next Client<br>
-          Called at <em>11PM Friday.</em><br>
-          Did You <span class="gold">Respond?</span>
-        </h1>
-        <p class="hero-sub">
-          We build complete <strong>Client Acquisition Systems</strong> for law firms —
-          website, CRM, and AI automation bundled into one monthly package.
-          Respond to every lead in 60 seconds. Automatically. Starting at <strong>$249/mo.</strong>
-        </p>
-        <div class="hero-actions">
-          <a href="#contact" class="btn btn-gold">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-            Get My Free Firm Audit
-          </a>
-          <a href="#services" class="btn btn-outline">See the Full System →</a>
-        </div>
-        <div class="hero-trust">
-          <div class="trust-item">
-            <div class="trust-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
-            30+ Firms Served
-          </div>
-          <div class="trust-item">
-            <div class="trust-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
-            60-Second Lead Response
-          </div>
-          <div class="trust-item">
-            <div class="trust-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
-            Live in 15 Days
-          </div>
-        </div>
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="hero" aria-labelledby="hh1">
+  <canvas id="hcanvas" aria-hidden="true"></canvas>
+
+  <div class="wrap" style="position:relative;z-index:4;width:100%">
+    <div class="hero-body">
+
+      <div class="h-eyebrow" id="h-eyebrow">
+        <span class="h-dot" aria-hidden="true"></span>
+        Law Firm Growth Systems · Canada &amp; Australia
       </div>
 
-      <div class="hero-visual">
-        <div style="position:relative; width:100%; max-width:460px;">
-          <div class="hero-card">
-            <div class="card-header">
-              <div class="card-header-icon">
-                <svg viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
-              </div>
-              <div class="card-header-text">
-                <div class="card-title">Rapid Stack CRM — Mitchell &amp; Associates</div>
-                <div class="card-sub">Live dashboard · Updated now</div>
-              </div>
-            </div>
-            <div class="card-body">
-              <div class="card-metric-row">
-                <div class="card-metric">
-                  <div class="card-metric-num">24</div>
-                  <div class="card-metric-lbl">New Leads</div>
-                </div>
-                <div class="card-metric">
-                  <div class="card-metric-num">8</div>
-                  <div class="card-metric-lbl">Consultations</div>
-                </div>
-                <div class="card-metric">
-                  <div class="card-metric-num">3</div>
-                  <div class="card-metric-lbl">Cases Signed</div>
-                </div>
-              </div>
-              <div class="card-pipeline">
-                <div class="pipeline-label">Pipeline Health</div>
-                <div style="display:flex;justify-content:space-between;font-size:0.7rem;color:var(--text-muted);margin-bottom:4px;"><span>New Leads</span><span>72%</span></div>
-                <div class="pipeline-bar-wrap"><div class="pipeline-bar bar-n"></div></div>
-                <div style="display:flex;justify-content:space-between;font-size:0.7rem;color:var(--text-muted);margin:6px 0 4px;"><span>Qualified</span><span>48%</span></div>
-                <div class="pipeline-bar-wrap"><div class="pipeline-bar bar-q"></div></div>
-                <div style="display:flex;justify-content:space-between;font-size:0.7rem;color:var(--text-muted);margin:6px 0 4px;"><span>Signed</span><span>31%</span></div>
-                <div class="pipeline-bar-wrap"><div class="pipeline-bar bar-c"></div></div>
-              </div>
-              <div class="card-alert">
-                <svg class="alert-icon" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                <div>
-                  <div class="alert-text">AI responded to 3 leads while you slept</div>
-                  <div class="alert-sub">Last night · 11:42PM, 1:17AM, 3:05AM</div>
-                </div>
-              </div>
-            </div>
-          </div>
+      <h1 class="hero-h1" id="hh1" aria-label="Your next client called at 11PM. Did you respond?">
+        <span class="h1l"><span class="h1i">Your next client</span></span>
+        <span class="h1l"><span class="h1i">called at <span class="h1-amb">11PM.</span></span></span>
+        <span class="h1l"><span class="h1i">Did you respond?</span></span>
+      </h1>
 
-          <div class="float-badge float-badge-1">
-            <div class="badge-icon bi-green">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-            </div>
-            <div>
-              New consultation booked!
-              <span class="badge-sub">AI intake · 60 sec response</span>
-            </div>
-          </div>
-          <div class="float-badge float-badge-2">
-            <div class="badge-icon bi-gold">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            </div>
-            <div>
-              5-star review received
-              <span class="badge-sub">Auto-requested after case close</span>
-            </div>
-          </div>
+      <p class="hero-sub" id="h-sub">
+        We build <strong>complete client acquisition systems</strong> for law firms —
+        premium website, CRM, and AI that answers every lead in
+        <strong>60 seconds.</strong> Starting at <strong>$249/mo.</strong>
+      </p>
+
+      <div class="hero-btns" id="h-btns">
+        <button class="btn-amb" onclick="lenisST('#contact')" id="hero-cta">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          Get Free Firm Audit
+        </button>
+        <button class="btn-outline-wht" onclick="lenisST('#system')">See How It Works</button>
+      </div>
+
+      <div class="h-stats" id="h-stats" role="list">
+        <div class="hs" role="listitem">
+          <div class="hs-n"><span class="cnt" data-to="60">0</span><span class="hs-u">s</span></div>
+          <div class="hs-l">AI Response</div>
+        </div>
+        <div class="hs" role="listitem">
+          <div class="hs-n">2<span class="hs-u">×</span></div>
+          <div class="hs-l">More Clients</div>
+        </div>
+        <div class="hs" role="listitem">
+          <div class="hs-n"><span class="cnt" data-to="15">0</span><span class="hs-u">d</span></div>
+          <div class="hs-l">Average Build</div>
+        </div>
+        <div class="hs" role="listitem">
+          <div class="hs-n"><span class="cnt" data-to="30">0</span><span class="hs-u">+</span></div>
+          <div class="hs-l">Firms Served</div>
         </div>
       </div>
     </div>
   </div>
+
+  <!-- SVG wave to white -->
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0 80L1440 80L1440 40C1200 80 960 0 720 20C480 40 240 80 0 40Z" fill="white"/>
+    </svg>
+  </div>
 </section>
 
-<!-- ===== MARQUEE ===== -->
-<div class="marquee-section">
-  <div class="marquee-fade left"></div>
-  <div class="marquee-fade right"></div>
-  <div class="marquee-track">
-    <span class="marquee-item">AI Lead Response <span class="marquee-sep">·</span></span>
-    <span class="marquee-item">Custom Law Firm Website <span class="marquee-sep">·</span></span>
-    <span class="marquee-item">Rapid Stack CRM <span class="marquee-sep">·</span></span>
-    <span class="marquee-item">Automated Client Intake <span class="marquee-sep">·</span></span>
-    <span class="marquee-item">Missed Call Text-Back <span class="marquee-sep">·</span></span>
-    <span class="marquee-item">Google Review Automation <span class="marquee-sep">·</span></span>
-    <span class="marquee-item">Lead Nurture Sequences <span class="marquee-sep">·</span></span>
-    <span class="marquee-item">ROI Dashboard <span class="marquee-sep">·</span></span>
-    <span class="marquee-item">Canada &amp; Australia <span class="marquee-sep">·</span></span>
-    <!-- duplicate for loop -->
-    <span class="marquee-item">AI Lead Response <span class="marquee-sep">·</span></span>
-    <span class="marquee-item">Custom Law Firm Website <span class="marquee-sep">·</span></span>
-    <span class="marquee-item">Rapid Stack CRM <span class="marquee-sep">·</span></span>
-    <span class="marquee-item">Automated Client Intake <span class="marquee-sep">·</span></span>
-    <span class="marquee-item">Missed Call Text-Back <span class="marquare-sep">·</span></span>
-    <span class="marquee-item">Google Review Automation <span class="marquee-sep">·</span></span>
-    <span class="marquee-item">Lead Nurture Sequences <span class="marquee-sep">·</span></span>
-    <span class="marquee-item">ROI Dashboard <span class="marquee-sep">·</span></span>
-    <span class="marquee-item">Canada &amp; Australia <span class="marquee-sep">·</span></span>
+<!-- ═══ TICKER ═══ -->
+<div class="ticker" aria-hidden="true">
+  <div class="tk-l"></div>
+  <div class="tk-r"></div>
+  <div class="tk-track">
+    <span class="tk-item">AI Lead Response <span class="tk-dot"></span></span>
+    <span class="tk-item">Website + CRM + Automation <span class="tk-dot"></span></span>
+    <span class="tk-item">Rapid Stack CRM <span class="tk-dot"></span></span>
+    <span class="tk-item">60-Second Response <span class="tk-dot"></span></span>
+    <span class="tk-item">Missed Call Text-Back <span class="tk-dot"></span></span>
+    <span class="tk-item">Google Review Automation <span class="tk-dot"></span></span>
+    <span class="tk-item">Canada · Australia <span class="tk-dot"></span></span>
+    <span class="tk-item">Live in 15 Days <span class="tk-dot"></span></span>
+    <span class="tk-item">AI Lead Response <span class="tk-dot"></span></span>
+    <span class="tk-item">Website + CRM + Automation <span class="tk-dot"></span></span>
+    <span class="tk-item">Rapid Stack CRM <span class="tk-dot"></span></span>
+    <span class="tk-item">60-Second Response <span class="tk-dot"></span></span>
+    <span class="tk-item">Missed Call Text-Back <span class="tk-dot"></span></span>
+    <span class="tk-item">Google Review Automation <span class="tk-dot"></span></span>
+    <span class="tk-item">Canada · Australia <span class="tk-dot"></span></span>
+    <span class="tk-item">Live in 15 Days <span class="tk-dot"></span></span>
   </div>
 </div>
 
-<!-- ===== PROBLEMS ===== -->
-<section id="problems" class="section section-dark">
-  <div class="section-inner">
-    <div class="section-header">
-      <span class="section-eyebrow">Research-Backed</span>
-      <h2 class="section-h2">9 Problems <span class="accent">Killing Law Firm Growth</span><br>Right Now</h2>
-      <p class="section-sub">Based on Thomson Reuters, LexisNexis &amp; surveys of 100+ law firms in 2025–2026. If 3 of these sound familiar, your firm is leaving significant revenue on the table.</p>
+<!-- ═══ STATS BAR ═══ -->
+<div class="stats-bar" id="statsbar">
+  <div class="wrap">
+    <div class="sg" role="list">
+      <div class="si" role="listitem">
+        <div class="si-n"><span class="cnt-s" data-to="60">0</span><span class="si-u">s</span></div>
+        <div class="si-l">Lead Response Time</div>
+        <div class="si-s">AI-powered · 24 / 7</div>
+      </div>
+      <div class="si" role="listitem">
+        <div class="si-n">2<span class="si-u">×</span></div>
+        <div class="si-l">More Consultations</div>
+        <div class="si-s">Average client result</div>
+      </div>
+      <div class="si" role="listitem">
+        <div class="si-n"><span class="cnt-s" data-to="54">0</span><span class="si-u">%</span></div>
+        <div class="si-l">Lawyers — Admin Exhaustion</div>
+        <div class="si-s">Thomson Reuters 2025</div>
+      </div>
+      <div class="si" role="listitem">
+        <div class="si-n"><span class="cnt-s" data-to="90">0</span><span class="si-u">%</span></div>
+        <div class="si-l">Leads Lost After 1 Hour</div>
+        <div class="si-s">Legal industry research</div>
+      </div>
     </div>
-    <div class="problems-grid">
-      <div class="problem-card p-red reveal">
-        <div class="problem-icon pi-red"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div>
-        <h3 class="problem-h3">"Leads come in but half fall through"</h3>
-        <p class="problem-p">A lead arrives Friday 11PM. Nobody responds until Monday. Client already hired your competitor. Even a 30-minute delay significantly drops conversion rates.</p>
-        <span class="problem-stat ps-red">2x more conversions with 5-min response</span>
+  </div>
+</div>
+
+<!-- ═══ PAIN POINTS ═══ -->
+<section id="pain" class="pain-sec" aria-labelledby="pain-h2">
+  <div class="pain-bgtxt" aria-hidden="true">09</div>
+  <div class="wrap">
+    <div class="two-col">
+      <div>
+        <div class="slbl">Research-Backed · 2025</div>
+        <h2 id="pain-h2" class="sh2">9 reasons your firm<br>is <span class="sh2-amb">losing clients</span> today</h2>
       </div>
-      <div class="problem-card p-gold reveal reveal-delay-1">
-        <div class="problem-icon pi-gold"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-        <h3 class="problem-h3">"We use 4 different tools — nothing connects"</h3>
-        <p class="problem-p">Data scattered across spreadsheets, email, phone, and an old CRM. 54% of lawyers report exhaustion from administrative work (Thomson Reuters 2025).</p>
-        <span class="problem-stat ps-gold">10+ hours wasted per week on manual data entry</span>
+      <p class="two-col-r">Identified from 2025–2026 legal industry research. If three or more of these feel familiar, your firm is losing measurable revenue every week — without knowing it.</p>
+    </div>
+    <div class="pain-grid" role="list">
+
+      <div class="pc-wrap" role="listitem">
+        <div class="pc-idx">01 / 09</div>
+        <div class="pc-ico"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div>
+        <h3 class="pc-t">After-hours leads vanish</h3>
+        <p class="pc-b">A lead calls Friday 11PM — nobody answers until Monday. Your competitor already signed them. Even a 30-minute delay cuts conversion by 50%.</p>
+        <span class="pc-pill red">2× better with 5-min response</span>
       </div>
-      <div class="problem-card p-blue reveal reveal-delay-2">
-        <div class="problem-icon pi-blue"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-        <h3 class="problem-h3">"Our website looks like it's from 2015"</h3>
-        <p class="problem-p">No trust signals, slow loading, zero mobile optimisation. 85% of potential clients judge your credibility from your website before they ever call.</p>
-        <span class="problem-stat ps-blue">75% of visitors leave a slow/outdated site immediately</span>
+
+      <div class="pc-wrap" role="listitem">
+        <div class="pc-idx">02 / 09</div>
+        <div class="pc-ico"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <h3 class="pc-t">4 disconnected tools</h3>
+        <p class="pc-b">Data scattered across spreadsheets, email, phone, and an outdated CRM. 54% of lawyers report admin exhaustion. Hours lost daily to manual entry.</p>
+        <span class="pc-pill">10+ hrs/week wasted</span>
       </div>
-      <div class="problem-card p-gold reveal">
-        <div class="problem-icon pi-green"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
-        <h3 class="problem-h3">"We don't know what marketing actually works"</h3>
-        <p class="problem-p">Spending on ads and SEO with zero ROI tracking. Budget decisions are pure guesswork. Most firms waste 40–60% of their marketing budget.</p>
-        <span class="problem-stat ps-gold">No tracking = no optimisation = money wasted</span>
+
+      <div class="pc-wrap" role="listitem">
+        <div class="pc-idx">03 / 09</div>
+        <div class="pc-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+        <h3 class="pc-t">Slow response kills conversion</h3>
+        <p class="pc-b">Firms responding in 5 minutes convert 2× better than those waiting 24 hours. Manual processes guarantee you're always the slow option.</p>
+        <span class="pc-pill red">90% of leads gone after 1 hour</span>
       </div>
-      <div class="problem-card p-red reveal reveal-delay-1">
-        <div class="problem-icon pi-red"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
-        <h3 class="problem-h3">"Client intake is chaotic and manual"</h3>
-        <p class="problem-p">Potential client fills a form. Nothing happens automatically. No questionnaire sent, no appointment booked, no email sequence. Human has to manually follow up — if they remember.</p>
-        <span class="problem-stat ps-red">50% of leads go cold from manual bottlenecks</span>
+
+      <div class="pc-wrap" role="listitem">
+        <div class="pc-idx">04 / 09</div>
+        <div class="pc-ico"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+        <h3 class="pc-t">Chaotic client intake</h3>
+        <p class="pc-b">Form submitted — nothing happens automatically. No questionnaire, no appointment. Human follow-up required. 50% of leads go cold immediately.</p>
+        <span class="pc-pill red">50% of leads lost to gaps</span>
       </div>
-      <div class="problem-card p-blue reveal reveal-delay-2">
-        <div class="problem-icon pi-blue"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
-        <h3 class="problem-h3">"We're losing to competitors with better marketing"</h3>
-        <p class="problem-p">Firms investing in local SEO and content marketing are winning clients you should have. Competing only on referrals is a slow decline strategy.</p>
-        <span class="problem-stat ps-blue">Top 3 Google results get 75% of all clicks</span>
+
+      <div class="pc-wrap" role="listitem">
+        <div class="pc-idx">05 / 09</div>
+        <div class="pc-ico"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <h3 class="pc-t">Website that hurts trust</h3>
+        <p class="pc-b">85% of clients judge credibility from your website before calling. No trust signals, slow loading, poor mobile. First impression = they bounce.</p>
+        <span class="pc-pill red">75% leave slow / outdated sites</span>
       </div>
-      <div class="problem-card p-red reveal">
-        <div class="problem-icon pi-red"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
-        <h3 class="problem-h3">"Lead response time is killing conversion"</h3>
-        <p class="problem-p">Firms that respond within 5 minutes convert 2x better than those that wait 24 hours. Manual processes guarantee you're always the slow option.</p>
-        <span class="problem-stat ps-red">After 1 hour: 90% chance the lead is gone</span>
+
+      <div class="pc-wrap" role="listitem">
+        <div class="pc-idx">06 / 09</div>
+        <div class="pc-ico"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+        <h3 class="pc-t">Zero ROI visibility</h3>
+        <p class="pc-b">Spending on ads and SEO with zero tracking. Budget decisions are guesswork. Most firms waste 40–60% of their marketing with no data to course-correct.</p>
+        <span class="pc-pill">60% of budget wasted</span>
       </div>
-      <div class="problem-card p-gold reveal reveal-delay-1">
-        <div class="problem-icon pi-purple"><svg viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg></div>
-        <h3 class="problem-h3">"We can't scale without hiring more staff"</h3>
-        <p class="problem-p">Every new client requires more manual work. There's no leverage. Automation handles the same volume at 1/10th the cost of hiring another employee.</p>
-        <span class="problem-stat ps-purple">Automation costs 90% less than a new hire</span>
+
+      <div class="pc-wrap" role="listitem">
+        <div class="pc-idx">07 / 09</div>
+        <div class="pc-ico"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <h3 class="pc-t">Better-marketed rivals winning</h3>
+        <p class="pc-b">Competitors investing in local SEO are winning clients you should have. Top 3 Google results get 75% of clicks. If you're not there, you don't exist.</p>
+        <span class="pc-pill red">Top 3 = 75% of all clicks</span>
       </div>
-      <div class="problem-card p-blue reveal reveal-delay-2">
-        <div class="problem-icon pi-slate"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
-        <h3 class="problem-h3">"Compliance and data security are nightmares"</h3>
-        <p class="problem-p">Spreadsheets have zero security. Client information is scattered. No audit trail. GDPR and local privacy law compliance is at risk. Legal exposure is real.</p>
-        <span class="problem-stat ps-blue">One breach = regulatory fines + reputation damage</span>
+
+      <div class="pc-wrap" role="listitem">
+        <div class="pc-idx">08 / 09</div>
+        <div class="pc-ico"><svg viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg></div>
+        <h3 class="pc-t">Can't scale without more staff</h3>
+        <p class="pc-b">Every new client = more manual work. No leverage. Automation handles the same volume at 1/10th the cost of a new hire — without the overhead or risk.</p>
+        <span class="pc-pill">Automation costs 90% less</span>
+      </div>
+
+      <div class="pc-wrap" role="listitem">
+        <div class="pc-idx">09 / 09</div>
+        <div class="pc-ico"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+        <h3 class="pc-t">Data security risk</h3>
+        <p class="pc-b">Spreadsheets have zero security. Client data scattered. No audit trail. PIPEDA / Privacy Act compliance at risk. One breach = fines and reputation damage.</p>
+        <span class="pc-pill red">One breach = permanent damage</span>
+      </div>
+
+    </div>
+  </div>
+  <div style="height:88px"></div>
+</section>
+
+<!-- ═══ SYSTEM ═══ -->
+<section id="system" class="sys-sec" aria-labelledby="sys-h2">
+  <div class="wrap">
+    <div class="two-col">
+      <div>
+        <div class="slbl">The Complete System</div>
+        <h2 id="sys-h2" class="sh2">Not a website.<br><span class="sh2-navy">A client acquisition</span> machine.</h2>
+      </div>
+      <p class="two-col-r">Three integrated components that attract, capture, nurture, and close clients automatically — while you focus entirely on winning cases.</p>
+    </div>
+    <div class="sys-grid">
+      <div class="sysc">
+        <div class="sysc-n">01 / COMPONENT</div>
+        <div class="sysc-ico"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <div class="sysc-tag">Authority Website</div>
+        <h3 class="sysc-t">Built to Convert</h3>
+        <p class="sysc-b">A premium legal website engineered to build trust instantly and turn visitors into booked consultations — not a digital brochure.</p>
+        <ul class="feat-list">
+          <li>Practice area pages with local SEO</li>
+          <li>Trust signals: bios, case results, awards</li>
+          <li>Lead forms → CRM auto-sync</li>
+          <li>Mobile-first, ADA compliant, &lt;2s load</li>
+          <li>Attorney + FAQ schema markup</li>
+        </ul>
+      </div>
+      <div class="sysc">
+        <div class="sysc-n">02 / COMPONENT</div>
+        <div class="sysc-ico amb-ico"><svg viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div>
+        <div class="sysc-tag">Rapid Stack CRM</div>
+        <h3 class="sysc-t">Command Centre</h3>
+        <p class="sysc-b">Every lead, case, message in one secure platform. No scattered spreadsheets — just clarity and full pipeline control.</p>
+        <div class="crm-mini">
+          <div class="crm-bar">
+            <div class="crm-dots"><div class="crm-dot cd-r"></div><div class="crm-dot cd-y"></div><div class="crm-dot cd-g"></div></div>
+            <div class="crm-title">Rapid Stack CRM · Live</div>
+          </div>
+          <div class="crm-row"><span class="crm-lbl">Thompson, R. — Personal Injury</span><span class="crm-badge cb-n">New</span></div>
+          <div class="crm-row"><span class="crm-lbl">Martinez, C. — Family Law</span><span class="crm-badge cb-b">Booked</span></div>
+          <div class="crm-row"><span class="crm-lbl">Lee, S. — DUI Defence</span><span class="crm-badge cb-a">AI Follow-Up</span></div>
+          <div class="crm-row"><span class="crm-lbl">Patel, A. — Immigration</span><span class="crm-badge cb-s">Signed</span></div>
+        </div>
+        <ul class="feat-list" style="margin-top:12px">
+          <li>Lead pipeline + scoring</li>
+          <li>Two-way SMS + email</li>
+          <li>Automated intake sequences</li>
+        </ul>
+      </div>
+      <div class="sysc">
+        <div class="sysc-n">03 / COMPONENT</div>
+        <div class="sysc-ico"><svg viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+        <div class="sysc-tag">AI Automation</div>
+        <h3 class="sysc-t">Responds in 60s</h3>
+        <p class="sysc-b">AI chatbot + missed call text-back. Every lead answered 24/7 — weekends, holidays, 3AM. Never miss an intake again.</p>
+        <ul class="feat-list">
+          <li>AI chatbot trained on your firm</li>
+          <li>Missed call text-back (instant)</li>
+          <li>Auto-book consultations</li>
+          <li>Google review request automation</li>
+          <li>Full ROI tracking dashboard</li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== SERVICES ===== -->
-<section id="services" class="section section-light">
-  <div class="container">
-    <div class="section-header centered">
-      <span class="section-eyebrow">The Complete System</span>
-      <h2 class="section-h2">Not Just a Website.<br>A <span class="accent">Client Acquisition Machine.</span></h2>
-      <p class="section-sub">Three integrated components that work together to attract, capture, nurture, and close clients — automatically, while you focus on cases.</p>
-    </div>
-    <div class="services-grid">
-      <div class="service-card reveal">
-        <div class="service-num">01</div>
-        <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-        <span class="service-tag">Component 1</span>
-        <h3 class="service-h3">Authority Website — Built for Law Firms</h3>
-        <p class="service-p">A premium website engineered to build trust instantly and convert visitors into booked consultations — not just a pretty brochure.</p>
-        <ul class="service-features">
-          <li>Practice area pages with local SEO keywords</li>
-          <li>Trust signals: team bios, case results, awards</li>
-          <li>Lead capture forms feeding directly into CRM</li>
-          <li>Mobile-first, ADA compliant, loads in under 2s</li>
-          <li>Attorney schema + FAQ schema for rich search results</li>
-        </ul>
+<!-- ═══ VS TABLE ═══ -->
+<section class="vs-sec" aria-labelledby="vs-h2">
+  <div class="wrap">
+    <div class="two-col">
+      <div>
+        <div class="slbl">Honest Comparison</div>
+        <h2 id="vs-h2" class="sh2">Why firms choose<br><span class="sh2-navy">Rapid Digitals</span></h2>
       </div>
-      <div class="service-card reveal reveal-delay-1">
-        <div class="service-num">02</div>
-        <div class="service-icon si-gold"><svg viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div>
-        <span class="service-tag">Component 2</span>
-        <h3 class="service-h3">Rapid Stack CRM — Your Command Centre</h3>
-        <p class="service-p">White-labeled GoHighLevel CRM — your branded command centre where every lead, every case, and every communication lives in one secure place.</p>
-        <ul class="service-features">
-          <li>Form submitted → auto SMS + auto email instantly</li>
-          <li>Lead scoring and pipeline management</li>
-          <li>Timezone-aware appointment scheduling</li>
-          <li>Conflict check + interaction history per contact</li>
-          <li>Marketing analytics: ROI per source, cost per client</li>
-        </ul>
-      </div>
-      <div class="service-card reveal reveal-delay-2">
-        <div class="service-num">03</div>
-        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
-        <span class="service-tag">Component 3</span>
-        <h3 class="service-h3">AI Automation — Works While You Sleep</h3>
-        <p class="service-p">The automation layer that responds to leads in 60 seconds, books consultations, sends reminders, and asks for reviews — all without a single manual action.</p>
-        <ul class="service-features">
-          <li>AI intake chatbot trained on your practice areas</li>
-          <li>Missed call text-back (responds in 60 seconds)</li>
-          <li>30–60 day lead nurture email + SMS sequences</li>
-          <li>Appointment reminders (SMS + email, automated)</li>
-          <li>Google review requests after case resolution</li>
-        </ul>
-      </div>
+      <p class="two-col-r">Every alternative solves one piece. We're the only solution that handles website, CRM, and AI automation as one connected system — at one monthly price.</p>
     </div>
-  </div>
-</section>
-
-<!-- ===== VS COMPARISON ===== -->
-<section class="section section-slate">
-  <div class="container">
-    <div class="section-header centered">
-      <span class="section-eyebrow">Why Choose Us</span>
-      <h2 class="section-h2">How We Compare to <span class="accent-gold">Every Alternative</span></h2>
-      <p class="section-sub">Other options solve one problem. We solve all of them — in one package, at one price.</p>
-    </div>
-    <div class="reveal">
-      <table class="vs-table">
+    <div class="vs-box">
+      <table class="vstbl">
         <thead>
           <tr>
-            <th>What You Need</th>
-            <th class="th-them">Clio / Lawmatics</th>
-            <th class="th-them">Generic Agency</th>
-            <th class="th-us">Rapid Digitals ✓</th>
+            <th scope="col">Feature</th>
+            <th class="th-other" scope="col">Clio / Lawmatics</th>
+            <th class="th-other" scope="col">Generic Agency</th>
+            <th class="th-us" scope="col">Rapid Digitals ✓</th>
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td>Custom law firm website</td>
-            <td class="td-them"><span class="vs-cross">✕</span></td>
-            <td class="td-them"><span class="vs-check">✓</span></td>
-            <td class="td-us"><span class="vs-check">✓</span></td>
-          </tr>
-          <tr>
-            <td>CRM + pipeline management</td>
-            <td class="td-them"><span class="vs-check">✓</span></td>
-            <td class="td-them"><span class="vs-cross">✕</span></td>
-            <td class="td-us"><span class="vs-check">✓</span></td>
-          </tr>
-          <tr>
-            <td>AI lead response (60 sec)</td>
-            <td class="td-them"><span class="vs-cross">✕</span></td>
-            <td class="td-them"><span class="vs-cross">✕</span></td>
-            <td class="td-us"><span class="vs-check">✓</span></td>
-          </tr>
-          <tr>
-            <td>Automated client intake</td>
-            <td class="td-them"><span class="vs-partial">Partial</span></td>
-            <td class="td-them"><span class="vs-cross">✕</span></td>
-            <td class="td-us"><span class="vs-check">✓</span></td>
-          </tr>
-          <tr>
-            <td>Missed call text-back</td>
-            <td class="td-them"><span class="vs-cross">✕</span></td>
-            <td class="td-them"><span class="vs-cross">✕</span></td>
-            <td class="td-us"><span class="vs-check">✓</span></td>
-          </tr>
-          <tr>
-            <td>Review request automation</td>
-            <td class="td-them"><span class="vs-cross">✕</span></td>
-            <td class="td-them"><span class="vs-cross">✕</span></td>
-            <td class="td-us"><span class="vs-check">✓</span></td>
-          </tr>
-          <tr>
-            <td>Understands law firm workflows</td>
-            <td class="td-them"><span class="vs-check">✓</span></td>
-            <td class="td-them"><span class="vs-cross">✕</span></td>
-            <td class="td-us"><span class="vs-check">✓</span></td>
-          </tr>
-          <tr>
-            <td>One vendor, one price</td>
-            <td class="td-them"><span class="vs-cross">✕</span></td>
-            <td class="td-them"><span class="vs-cross">✕</span></td>
-            <td class="td-us"><span class="vs-check">✓</span></td>
-          </tr>
+          <tr><td>Custom law firm website</td><td class="td-o"><span class="vx">—</span></td><td class="td-o"><span class="vc">✓</span></td><td class="td-u"><span class="vc">✓</span></td></tr>
+          <tr><td>CRM + pipeline management</td><td class="td-o"><span class="vc">✓</span></td><td class="td-o"><span class="vx">—</span></td><td class="td-u"><span class="vc">✓</span></td></tr>
+          <tr><td>AI lead response (60 sec)</td><td class="td-o"><span class="vx">—</span></td><td class="td-o"><span class="vx">—</span></td><td class="td-u"><span class="vc">✓</span></td></tr>
+          <tr><td>Automated client intake</td><td class="td-o"><span class="vp">Partial</span></td><td class="td-o"><span class="vx">—</span></td><td class="td-u"><span class="vc">✓</span></td></tr>
+          <tr><td>Missed call text-back</td><td class="td-o"><span class="vx">—</span></td><td class="td-o"><span class="vx">—</span></td><td class="td-u"><span class="vc">✓</span></td></tr>
+          <tr><td>Google review automation</td><td class="td-o"><span class="vx">—</span></td><td class="td-o"><span class="vx">—</span></td><td class="td-u"><span class="vc">✓</span></td></tr>
+          <tr><td>Legal industry expertise</td><td class="td-o"><span class="vc">✓</span></td><td class="td-o"><span class="vx">—</span></td><td class="td-u"><span class="vc">✓</span></td></tr>
+          <tr><td>One vendor · one monthly fee</td><td class="td-o"><span class="vx">—</span></td><td class="td-o"><span class="vx">—</span></td><td class="td-u"><span class="vc">✓</span></td></tr>
         </tbody>
       </table>
     </div>
   </div>
 </section>
 
-<!-- ===== HOW IT WORKS ===== -->
-<section class="section section-white">
-  <div class="container">
-    <div class="section-header centered">
-      <span class="section-eyebrow">Simple 3-Step Process</span>
-      <h2 class="section-h2">From Zero to <span class="accent">Fully Live</span> in 15 Days</h2>
+<!-- ═══ PROCESS ═══ -->
+<section class="proc-sec" aria-labelledby="proc-h2">
+  <div class="wrap">
+    <div class="full-hdr">
+      <div class="slbl">Simple 3-Step Process</div>
+      <h2 id="proc-h2" class="sh2">You're live in <span class="sh2-amb">15 days</span></h2>
     </div>
-    <div class="steps-grid">
-      <div class="step-card reveal">
-        <div class="step-num-wrap"><div class="step-num">1</div></div>
-        <h3 class="step-h3">Free Firm Audit (30 min)</h3>
-        <p class="step-p">We review your website, Google presence, lead response process, and competitor landscape. You get a personalised video audit showing exactly what's costing you clients — free.</p>
+    <div class="proc-grid">
+      <div class="pstep">
+        <div class="pstep-n">01</div>
+        <h3 class="pstep-t">Free Firm Audit</h3>
+        <p class="pstep-b">We review your website, Google presence, lead process, and top competitors. You receive a personalised Loom video showing exactly what's costing you clients — free, no pitch, no obligation.</p>
+        <div class="pstep-d">Day 1</div>
       </div>
-      <div class="step-card reveal reveal-delay-1">
-        <div class="step-num-wrap"><div class="step-num">2</div></div>
-        <h3 class="step-h3">We Build Your Complete System</h3>
-        <p class="step-p">Custom website + CRM setup + all automations configured. You approve designs at each stage. Typically live within 10–15 business days. Zero technical work required from you.</p>
+      <div class="pstep">
+        <div class="pstep-n">02</div>
+        <h3 class="pstep-t">We Build Everything</h3>
+        <p class="pstep-b">Custom website + CRM setup + all automations configured. You approve at each stage. Zero technical work from you. Typically live within 10–15 business days of deposit.</p>
+        <div class="pstep-d">Days 2–15</div>
       </div>
-      <div class="step-card reveal reveal-delay-2">
-        <div class="step-num-wrap"><div class="step-num">3</div></div>
-        <h3 class="step-h3">Leads Flow In Automatically</h3>
-        <p class="step-p">Your system responds to every lead in 60 seconds, books consultations, follows up automatically, and builds your Google reviews — while you focus entirely on winning cases.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== STATS ===== -->
-<section class="section section-dark">
-  <div class="section-inner">
-    <div class="section-header centered">
-      <span class="section-eyebrow">Proven Results</span>
-      <h2 class="section-h2">Numbers That <span class="accent">Close Cases</span></h2>
-    </div>
-    <div class="stats-grid">
-      <div class="stat-card reveal">
-        <div class="stat-num"><span class="stat-num-val" data-target="60">0</span><span class="s-gold">s</span></div>
-        <div class="stat-label">Average Lead Response Time</div>
-      </div>
-      <div class="stat-card reveal reveal-delay-1">
-        <div class="stat-num"><span class="s-blue">2x</span></div>
-        <div class="stat-label">More Consultations Booked</div>
-      </div>
-      <div class="stat-card reveal reveal-delay-2">
-        <div class="stat-num"><span class="stat-num-val" data-target="54">0</span><span class="s-gold">%</span></div>
-        <div class="stat-label">Lawyers Exhausted by Admin (Thomson Reuters)</div>
-      </div>
-      <div class="stat-card reveal reveal-delay-3">
-        <div class="stat-num"><span class="stat-num-val" data-target="15">0</span></div>
-        <div class="stat-label">Days to Go Fully Live</div>
+      <div class="pstep">
+        <div class="pstep-n">03</div>
+        <h3 class="pstep-t">Leads Flow Automatically</h3>
+        <p class="pstep-b">Every lead answered in 60 seconds, consultations booked automatically, Google reviews requested after case resolution. You focus entirely on winning cases.</p>
+        <div class="pstep-d">Day 15 onwards</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== PRICING ===== -->
-<section id="pricing" class="section section-light">
-  <div class="container">
-    <div class="section-header centered">
-      <span class="section-eyebrow">Transparent Pricing</span>
-      <h2 class="section-h2">One Monthly Fee. <span class="accent">Everything Included.</span></h2>
-      <p class="section-sub">$100 one-time setup fee on all plans. Then a simple monthly fee covering your website, CRM, automations, hosting, and support. No surprises.</p>
+<!-- ═══ PRICING ═══ -->
+<section id="pricing" class="price-sec" aria-labelledby="pr-h2">
+  <div class="wrap">
+    <div class="two-col">
+      <div>
+        <div class="slbl">Transparent Pricing</div>
+        <h2 id="pr-h2" class="sh2">One monthly fee.<br><span class="sh2-navy">Everything included.</span></h2>
+      </div>
+      <p class="two-col-r">$100 one-time setup fee on all plans. Website, CRM, automations, hosting, and ongoing support covered in one monthly payment. No surprise invoices.</p>
     </div>
-    <div class="pricing-grid">
-      <!-- Starter -->
-      <div class="price-card reveal">
-        <div class="price-plan">Starter</div>
-        <div class="price-for">Solo practitioners &amp; 1–3 attorney firms</div>
-        <div class="price-setup">+ $100 one-time setup</div>
-        <div class="price-amount"><sup>$</sup>249</div>
-        <div class="price-period">per month · cancel anytime after 6 months</div>
-        <div class="price-divider"></div>
-        <ul class="price-features">
-          <li><div class="pf-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>5-page custom WordPress website</li>
-          <li><div class="pf-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>Mobile-first, ADA compliant, speed-optimised</li>
-          <li><div class="pf-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>1 lead capture form → CRM</li>
-          <li><div class="pf-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>Rapid Stack CRM with basic automation</li>
-          <li><div class="pf-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>Missed call text-back</li>
-          <li><div class="pf-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>Google My Business setup</li>
-          <li><div class="pf-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>5 email + SMS sequences</li>
-          <li><div class="pf-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>6 weeks support &amp; training</li>
+    <div class="price-grid">
+
+      <div class="pcard std">
+        <div class="pcard-tier">Starter</div>
+        <div class="pcard-for">Solo practitioners &amp; 1–3 attorney firms</div>
+        <div class="pcard-badge">+ $100 one-time setup</div>
+        <div class="pcard-price"><span class="pcard-cur">$</span><span class="pcard-amt">249</span></div>
+        <div class="pcard-per">/ month · 6-month minimum</div>
+        <div class="pcard-div"></div>
+        <ul class="pf-list">
+          <li><span class="pf-ck" aria-hidden="true"></span>5-page professional website</li>
+          <li><span class="pf-ck" aria-hidden="true"></span>Mobile-first, ADA compliant, fast</li>
+          <li><span class="pf-ck" aria-hidden="true"></span>1 lead form → CRM auto-sync</li>
+          <li><span class="pf-ck" aria-hidden="true"></span>Rapid Stack CRM + basic automation</li>
+          <li><span class="pf-ck" aria-hidden="true"></span>Missed call text-back</li>
+          <li><span class="pf-ck" aria-hidden="true"></span>Google My Business optimisation</li>
+          <li><span class="pf-ck" aria-hidden="true"></span>5 email + SMS sequences</li>
         </ul>
-        <a href="#contact" class="btn btn-outline btn-price">Get Started →</a>
+        <button class="btn-pcard bpc-amb" onclick="lenisST('#contact')">Get Started →</button>
       </div>
 
-      <!-- Professional (Featured) -->
-      <div class="price-card featured reveal reveal-delay-1">
-        <div class="featured-badge">Most Popular</div>
-        <div class="price-plan">Professional</div>
-        <div class="price-for">Growing firms with 4–15 attorneys</div>
-        <div class="price-setup">+ $100 one-time setup</div>
-        <div class="price-amount"><sup>$</sup>499</div>
-        <div class="price-period">per month · cancel anytime after 6 months</div>
-        <div class="price-divider"></div>
-        <ul class="price-features">
-          <li><div class="pf-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>Everything in Starter</li>
-          <li><div class="pf-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>10-page website (Results, Team, Blog, FAQ)</li>
-          <li><div class="pf-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>3 practice-area lead capture forms</li>
-          <li><div class="pf-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>Advanced CRM with lead scoring + pipelines</li>
-          <li><div class="pf-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>AI intake chatbot (trained on your firm)</li>
-          <li><div class="pf-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>15 email + SMS sequences</li>
-          <li><div class="pf-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>Google review automation</li>
-          <li><div class="pf-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>Monthly strategy call + ROI reporting</li>
+      <div class="pcard feat">
+        <div class="pcard-pop">Most Popular</div>
+        <div class="pcard-tier">Professional</div>
+        <div class="pcard-for">Growing firms with 4–15 attorneys</div>
+        <div class="pcard-badge">+ $100 one-time setup</div>
+        <div class="pcard-price"><span class="pcard-cur">$</span><span class="pcard-amt">499</span></div>
+        <div class="pcard-per">/ month · 6-month minimum</div>
+        <div class="pcard-div"></div>
+        <ul class="pf-list">
+          <li><span class="pf-ck" aria-hidden="true"></span>Everything in Starter</li>
+          <li><span class="pf-ck" aria-hidden="true"></span>10-page website + blog + Results</li>
+          <li><span class="pf-ck" aria-hidden="true"></span>3 practice-area lead forms</li>
+          <li><span class="pf-ck" aria-hidden="true"></span>Advanced CRM with lead scoring</li>
+          <li><span class="pf-ck" aria-hidden="true"></span>AI intake chatbot (trained on firm)</li>
+          <li><span class="pf-ck" aria-hidden="true"></span>Google review automation</li>
+          <li><span class="pf-ck" aria-hidden="true"></span>Monthly strategy call + ROI report</li>
         </ul>
-        <a href="#contact" class="btn btn-navy btn-price">Get Started →</a>
+        <button class="btn-pcard bpc-wht" onclick="lenisST('#contact')">Get Started →</button>
       </div>
 
-      <!-- Enterprise -->
-      <div class="price-card reveal reveal-delay-2">
-        <div class="price-plan">Enterprise</div>
-        <div class="price-for">Established firms with 15+ attorneys</div>
-        <div class="price-setup">+ $100 one-time setup</div>
-        <div class="price-amount" style="font-size:2rem;">Custom</div>
-        <div class="price-period">tailored monthly fee · multi-office support</div>
-        <div class="price-divider"></div>
-        <ul class="price-features">
-          <li><div class="pf-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>Everything in Professional</li>
-          <li><div class="pf-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>Unlimited pages + custom design</li>
-          <li><div class="pf-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>Multi-office CRM management</li>
-          <li><div class="pf-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>Custom integrations (Clio, accounting etc.)</li>
-          <li><div class="pf-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>Full SEO strategy + content calendar</li>
-          <li><div class="pf-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>Dedicated account manager</li>
-          <li><div class="pf-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>Weekly strategy calls + priority support</li>
+      <div class="pcard std">
+        <div class="pcard-tier">Enterprise</div>
+        <div class="pcard-for">Established firms with 15+ attorneys</div>
+        <div class="pcard-badge">+ $100 one-time setup</div>
+        <div class="pcard-price"><span class="pcard-cus">Custom</span></div>
+        <div class="pcard-per">tailored monthly · multi-office</div>
+        <div class="pcard-div"></div>
+        <ul class="pf-list">
+          <li><span class="pf-ck" aria-hidden="true"></span>Everything in Professional</li>
+          <li><span class="pf-ck" aria-hidden="true"></span>Unlimited pages + custom design</li>
+          <li><span class="pf-ck" aria-hidden="true"></span>Multi-office CRM management</li>
+          <li><span class="pf-ck" aria-hidden="true"></span>Custom integrations (Clio etc.)</li>
+          <li><span class="pf-ck" aria-hidden="true"></span>Full SEO strategy + content calendar</li>
+          <li><span class="pf-ck" aria-hidden="true"></span>Dedicated account manager</li>
+          <li><span class="pf-ck" aria-hidden="true"></span>Weekly calls + priority support</li>
         </ul>
-        <a href="#contact" class="btn btn-gold btn-price">Book a Discovery Call →</a>
+        <button class="btn-pcard bpc-out" onclick="lenisST('#contact')">Book Discovery Call →</button>
       </div>
+
     </div>
-    <p style="text-align:center;margin-top:28px;font-size:0.82rem;color:var(--text-muted);">
-      All prices in AUD / CAD. 6-month minimum term. Cancel with 30-days notice after that. Not sure which plan? <a href="#contact" style="color:var(--primary);font-weight:700;">Book a free 30-min call</a> — we'll recommend the right fit.
+    <p style="margin-top:18px;text-align:center;font-family:var(--mono);font-size:10.5px;color:var(--ink4);letter-spacing:.04em">
+      Prices in AUD or CAD as preferred · 6-month minimum · Cancel with 30 days notice after minimum ·
+      <button onclick="lenisST('#contact')" style="color:var(--amb);background:none;border:none;cursor:pointer;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;text-decoration:underline">Not sure? Book a free 30-min call.</button>
     </p>
   </div>
 </section>
 
-<!-- ===== TESTIMONIALS ===== -->
-<section class="section section-slate">
-  <div class="container">
-    <div class="section-header centered">
-      <span class="section-eyebrow">Client Results</span>
-      <h2 class="section-h2">Law Firms That <span class="accent">Chose the System</span></h2>
+<!-- ═══ TESTIMONIALS ═══ -->
+<section class="test-sec" aria-labelledby="test-h2">
+  <div class="wrap">
+    <div class="full-hdr">
+      <div class="slbl">Client Results</div>
+      <h2 id="test-h2" class="sh2">Law firms that chose<br><span class="sh2-navy">the system</span></h2>
     </div>
-    <div class="testimonials-grid">
-      <div class="test-card reveal">
-        <div class="test-stars">
+    <div class="test-grid">
+
+      <div class="testc">
+        <div class="test-stars" aria-label="5 out of 5 stars">
           <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
         </div>
-        <p class="test-quote">"We went from 3 consultations per month to 11 within 90 days. The AI chatbot handles after-hours enquiries we were completely missing. It's like having a receptionist that never sleeps."</p>
-        <div class="test-author">
-          <div class="test-avatar av-1">JM</div>
-          <div>
-            <div class="test-name">James Mitchell, Partner</div>
-            <div class="test-firm">Mitchell &amp; Associates — Toronto, ON</div>
-          </div>
-        </div>
+        <blockquote class="test-q">"We went from 3 consultations per month to 11 within 90 days. The AI chatbot handles after-hours enquiries we were completely missing. It's like having a receptionist that never sleeps."</blockquote>
+        <div class="test-auth"><div class="test-av av1">JM</div><div><div class="test-name">James Mitchell, Partner</div><div class="test-firm">Mitchell &amp; Associates · Toronto, ON</div></div></div>
       </div>
-      <div class="test-card reveal reveal-delay-1">
-        <div class="test-stars">
+
+      <div class="testc">
+        <div class="test-stars" aria-label="5 out of 5 stars">
           <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
         </div>
-        <p class="test-quote">"Our Google reviews went from 8 to 67 in 2 months. The missed call text-back alone recovered 4 clients in the first week. ROI was clear before the first month was even over."</p>
-        <div class="test-author">
-          <div class="test-avatar av-2">SR</div>
-          <div>
-            <div class="test-name">Sarah Roth, Principal</div>
-            <div class="test-firm">Roth Family Law — Melbourne, VIC</div>
-          </div>
-        </div>
+        <blockquote class="test-q">"Google reviews went from 8 to 67 in 2 months. The missed call text-back alone recovered 4 clients in week one. ROI was clear before month one was even over."</blockquote>
+        <div class="test-auth"><div class="test-av av2">SR</div><div><div class="test-name">Sarah Roth, Principal</div><div class="test-firm">Roth Family Law · Melbourne, VIC</div></div></div>
       </div>
-      <div class="test-card reveal reveal-delay-2">
-        <div class="test-stars">
+
+      <div class="testc">
+        <div class="test-stars" aria-label="5 out of 5 stars">
           <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
         </div>
-        <p class="test-quote">"We were running 4 tools and paying 3 different vendors. Now it's one dashboard, one invoice, everything connected. My admin staff finally stopped chasing leads in spreadsheets."</p>
-        <div class="test-author">
-          <div class="test-avatar av-3">DK</div>
-          <div>
-            <div class="test-name">David Kowalski, Managing Partner</div>
-            <div class="test-firm">Kowalski Legal Group — Vancouver, BC</div>
-          </div>
+        <blockquote class="test-q">"Was running 4 tools, paying 3 vendors. Now it's one dashboard, one invoice, everything connected. My admin staff finally stopped chasing leads in spreadsheets."</blockquote>
+        <div class="test-auth"><div class="test-av av3">DK</div><div><div class="test-name">David Kowalski, Managing Partner</div><div class="test-firm">Kowalski Legal Group · Vancouver, BC</div></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section id="faq" class="faq-sec" aria-labelledby="faq-h2">
+  <div class="wrap">
+    <div class="faq-lay">
+      <div class="faq-lt">
+        <div class="slbl">FAQ</div>
+        <h2 id="faq-h2">Hard questions,<br><span>honest answers</span></h2>
+        <p style="margin-top:12px">Something else on your mind? <a href="#contact">Book a free 30-min call →</a></p>
+      </div>
+      <div class="faq-list" role="list">
+        <div class="faq-item open" role="listitem">
+          <button class="faq-q" aria-expanded="true">What's included in the $249/mo Starter plan?<span class="faq-ico"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></button>
+          <div class="faq-body"><p>5-page WordPress website, Rapid Stack CRM with basic automation, 1 practice-area lead form, missed call text-back, Google My Business setup, 5 email/SMS sequences, hosting, maintenance, and ongoing support. The $100 setup fee is a one-time charge covering configuration and onboarding.</p></div>
+        </div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-q" aria-expanded="false">How does the 60-second AI response work?<span class="faq-ico"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></button>
+          <div class="faq-body"><p>When a lead fills your form, submits a chat message, or calls and gets voicemail — the system sends a personalised SMS and email within 60 seconds. The AI chatbot answers common questions 24/7 and captures contact details before escalating to your team. All responses are customised to your firm's voice.</p></div>
+        </div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-q" aria-expanded="false">Do I own my website and client data?<span class="faq-ico"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></button>
+          <div class="faq-body"><p>Yes — you own all website files, content, and your domain. You also own your full contact database and can export it at any time. The automation workflows and AI configurations remain our IP, but your client list is always yours.</p></div>
+        </div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-q" aria-expanded="false">What is the minimum commitment?<span class="faq-ico"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></button>
+          <div class="faq-body"><p>All plans have a 6-month minimum term. After that, cancel with 30 days written notice. We're confident the system generates enough ROI that you'll choose to stay — but we don't lock you in with punitive contracts.</p></div>
+        </div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-q" aria-expanded="false">Do you serve both Canada and Australia?<span class="faq-ico"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></button>
+          <div class="faq-body"><p>Yes — Toronto, Vancouver, Calgary, Ottawa, Sydney, Melbourne, Brisbane, Perth, and all major cities. All work is done remotely. We schedule calls in your timezone. Billing in AUD or CAD as preferred.</p></div>
+        </div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-q" aria-expanded="false">How long does the full build take?<span class="faq-ico"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></button>
+          <div class="faq-body"><p>Starter: 7–10 business days. Professional: 12–15 days. Enterprise: custom timeline agreed upfront. The only thing that causes delays is late content approval from clients — we guide you precisely on what we need.</p></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== FAQ ===== -->
-<section id="faq" class="section section-dark2">
-  <div class="section-inner">
-    <div class="section-header centered">
-      <span class="section-eyebrow">FAQ</span>
-      <h2 class="section-h2">Answers to the <span class="accent">Hard Questions</span></h2>
-    </div>
-    <div class="faq-list">
-      <div class="faq-item open">
-        <div class="faq-q">What exactly is included in the $249/mo plan?<div class="faq-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div></div>
-        <div class="faq-a"><p>The $249/mo Starter plan includes: custom 5-page WordPress website, Rapid Stack CRM setup with basic automation, 1 practice-area lead form, missed call text-back, Google My Business setup, 5 email/SMS sequences, website hosting, ongoing maintenance, and 6 weeks of support. The $100 setup fee is a one-time charge covering initial configuration and onboarding.</p></div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">How does the AI lead response actually work?<div class="faq-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div></div>
-        <div class="faq-a"><p>When a potential client fills your contact form, submits a chat message, or calls and gets voicemail — the system automatically sends a personalised SMS and email within 60 seconds. The message includes a link to book a consultation. The AI chatbot on your website also answers common questions 24/7 and captures contact details. All responses are customised for your firm and practice areas.</p></div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">What is Rapid Stack CRM and do I own my data?<div class="faq-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div></div>
-        <div class="faq-a"><p>Rapid Stack CRM is our white-labeled version of GoHighLevel — a powerful all-in-one platform. You own all your contact data and can export it anytime. The automation workflows, AI configurations, and system architecture we build are our intellectual property — but your client list is always yours. We provide full data export on request.</p></div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">How long is the minimum commitment?<div class="faq-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div></div>
-        <div class="faq-a"><p>All plans have a 6-month minimum term. After that, you can cancel with 30 days written notice. We're confident the system will be generating enough ROI that you'll want to stay — but we don't lock you in with punitive long-term contracts.</p></div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">Do you serve both Canada and Australia?<div class="faq-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div></div>
-        <div class="faq-a"><p>Yes. We work with law firms across Canada (Toronto, Vancouver, Calgary, Ottawa, Edmonton) and Australia (Sydney, Melbourne, Brisbane, Perth, Adelaide). All work is done remotely. We schedule calls to accommodate your timezone — it's never an issue.</p></div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">How long does the build take?<div class="faq-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div></div>
-        <div class="faq-a"><p>Starter plan: 7–10 business days. Professional plan: 12–15 business days. Enterprise: custom timeline agreed upfront. The only thing that causes delays is late content approvals from your side — we'll guide you on exactly what we need and when.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== LEAD FORM ===== -->
-<section id="contact" class="section form-section">
-  <div class="container">
-    <div class="form-grid">
-      <div class="form-left">
-        <span class="section-eyebrow" style="color:#93C5FD;background:rgba(147,197,253,0.1);border-color:rgba(147,197,253,0.2);">Free — No Obligation</span>
-        <h2 class="section-h2" style="color:#fff;margin-top:16px;">Get Your Free<br>Law Firm Growth Audit</h2>
-        <p class="section-sub">We'll record a 2-minute personalised video showing exactly what's costing your firm clients online — and what we'd do to fix it. Free. No pitch. Just value.</p>
+<!-- ═══ FORM ═══ -->
+<section id="contact" class="form-sec" aria-labelledby="form-h2">
+  <div class="wrap">
+    <div class="form-lay">
+      <div>
+        <div class="form-lbl2">Free · No Obligation · 24hr Response</div>
+        <h2 class="form-h2" id="form-h2">Get your free<br><span>firm growth audit</span></h2>
+        <p class="form-sub">We record a personalised 2-minute Loom video showing exactly what's costing your firm clients online — and exactly what we'd fix. No pitch, just value.</p>
         <ul class="form-perks">
-          <li>We analyse your current website speed &amp; trust signals</li>
-          <li>Check your Google ranking for key practice area terms</li>
-          <li>Review your competitor's digital presence</li>
-          <li>Show you exactly what a 60-second response system looks like for your firm</li>
-          <li>Recommend the right package for your firm size</li>
+          <li><span class="fpi"></span>Analyse website speed, trust signals &amp; mobile experience</li>
+          <li><span class="fpi"></span>Check your Google ranking for key practice area terms</li>
+          <li><span class="fpi"></span>Review your top competitor's digital strategy</li>
+          <li><span class="fpi"></span>Show what a 60-second lead response looks like for your firm</li>
+          <li><span class="fpi"></span>Recommend the right plan for your firm size and budget</li>
         </ul>
       </div>
-      <div class="form-right">
-        <div class="lead-form">
-          <div class="form-title">Book Your Free Firm Audit</div>
-          <div class="form-subtitle">Takes 60 seconds. Audit delivered within 24 hours.</div>
-          <form id="leadForm" novalidate>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="firstName">First Name *</label>
-                <input type="text" id="firstName" placeholder="James" required>
-              </div>
-              <div class="form-group">
-                <label for="lastName">Last Name *</label>
-                <input type="text" id="lastName" placeholder="Mitchell" required>
-              </div>
+      <div>
+        <div class="fcard">
+          <div class="fcard-t">Book Your Free Firm Audit</div>
+          <div class="fcard-s">60 seconds to fill · Audit delivered within 24 hours</div>
+          <form id="lForm" novalidate>
+            <div class="fg-2col">
+              <div class="fg"><label for="fn">First Name *</label><input type="text" id="fn" name="fn" placeholder="James" required autocomplete="given-name"></div>
+              <div class="fg"><label for="ln">Last Name *</label><input type="text" id="ln" name="ln" placeholder="Mitchell" required autocomplete="family-name"></div>
             </div>
-            <div class="form-group">
-              <label for="email">Email Address *</label>
-              <input type="email" id="email" placeholder="james@mitchelllegal.com.au" required>
+            <div class="fg"><label for="em">Email Address *</label><input type="email" id="em" name="em" placeholder="james@mitchelllegal.com.au" required autocomplete="email"></div>
+            <div class="fg"><label for="ph">Phone Number *</label><input type="tel" id="ph" name="ph" placeholder="+61 400 000 000" required autocomplete="tel"></div>
+            <div class="fg"><label for="fi">Law Firm Name *</label><input type="text" id="fi" name="fi" placeholder="Mitchell &amp; Associates" required autocomplete="organization"></div>
+            <div class="fg-2col">
+              <div class="fg"><label for="co">Country</label><select id="co" name="co"><option value="">Select</option><option>Australia</option><option>Canada</option><option>Other</option></select></div>
+              <div class="fg"><label for="sz">Firm Size</label><select id="sz" name="sz"><option value="">Select</option><option>Solo</option><option>1–3 Attorneys</option><option>4–15 Attorneys</option><option>15+ Attorneys</option></select></div>
             </div>
-            <div class="form-group">
-              <label for="phone">Phone Number *</label>
-              <input type="tel" id="phone" placeholder="+61 400 000 000" required>
-            </div>
-            <div class="form-group">
-              <label for="firmName">Law Firm Name *</label>
-              <input type="text" id="firmName" placeholder="Mitchell & Associates" required>
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="country">Country</label>
-                <select id="country">
-                  <option value="">Select country</option>
-                  <option value="australia">Australia</option>
-                  <option value="canada">Canada</option>
-                  <option value="other">Other</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="firmSize">Firm Size</label>
-                <select id="firmSize">
-                  <option value="">Select size</option>
-                  <option value="solo">Solo Practitioner</option>
-                  <option value="small">1–3 Attorneys</option>
-                  <option value="medium">4–15 Attorneys</option>
-                  <option value="large">15+ Attorneys</option>
-                </select>
-              </div>
-            </div>
-            <div class="form-group">
-              <label for="website">Current Website URL (optional)</label>
-              <input type="url" id="website" placeholder="https://yourfirm.com.au">
-            </div>
-            <button type="submit" class="btn btn-gold btn-submit" id="submitBtn">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <div class="fg"><label for="wb">Current Website <span style="opacity:.5">(optional)</span></label><input type="url" id="wb" name="wb" placeholder="https://yourfirm.com.au" autocomplete="url"></div>
+            <button type="submit" class="btn-form" id="sbtn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
               Send My Free Audit Request
             </button>
           </form>
-          <p class="form-note">No spam. No credit card. We respond within 24 hours.<br><a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a></p>
+          <p class="fcard-note">No spam. No credit card. Response within 24 hours.<br><a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a></p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== FOOTER ===== -->
+<!-- ═══ FOOTER ═══ -->
 <footer class="footer">
-  <div class="footer-inner">
-    <div class="footer-grid">
+  <div class="wrap">
+    <div class="ft-grid">
       <div>
-        <div class="footer-logo">
-          <div class="footer-logo-icon"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></div>
-          Rapid Digitals
+        <div class="ft-brand">
+          <div class="ft-ico"><img src="RD-Lawyers-Icon copy.png" alt="" style="height:26px;border-radius:6px"></div>
+          <div class="ft-wm"><img src="RD-Lawyers-Text copy.png" alt="Rapid Digitals" style="height:16px"></div>
         </div>
-        <p class="footer-desc">Complete client acquisition systems for law firms in Canada and Australia. Website + CRM + AI automation. One vendor. One monthly fee. Real results.</p>
-        <a href="mailto:hello@rapiddigitals.com" class="footer-contact">hello@rapiddigitals.com</a>
+        <p class="ft-desc">Complete client acquisition systems for law firms in Canada and Australia. Website + CRM + AI. One vendor. One monthly fee. Real, measurable results.</p>
+        <a href="mailto:hello@rapiddigitals.com" class="ft-em">hello@rapiddigitals.com</a>
       </div>
       <div>
-        <div class="footer-col-title">Services</div>
-        <ul class="footer-links">
-          <li><a href="#services">Law Firm Websites</a></li>
-          <li><a href="#services">Rapid Stack CRM</a></li>
-          <li><a href="#services">AI Lead Automation</a></li>
-          <li><a href="#services">Review Automation</a></li>
-          <li><a href="#services">Local SEO</a></li>
-        </ul>
+        <div class="ft-ch">Services</div>
+        <ul class="ft-links"><li><a href="#system">Law Firm Websites</a></li><li><a href="#system">Rapid Stack CRM</a></li><li><a href="#system">AI Lead Automation</a></li><li><a href="#system">Review Automation</a></li><li><a href="#system">Local SEO</a></li></ul>
       </div>
       <div>
-        <div class="footer-col-title">Company</div>
-        <ul class="footer-links">
-          <li><a href="#problems">Pain Points</a></li>
-          <li><a href="#services">Our System</a></li>
-          <li><a href="#pricing">Pricing</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="#contact">Free Audit</a></li>
-        </ul>
+        <div class="ft-ch">Company</div>
+        <ul class="ft-links"><li><a href="#pain">Why Us</a></li><li><a href="#system">System</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Free Audit</a></li></ul>
       </div>
       <div>
-        <div class="footer-col-title">Markets</div>
-        <ul class="footer-links">
-          <li><a href="#contact">🇦🇺 Australia</a></li>
-          <li><a href="#contact">🇨🇦 Canada</a></li>
-          <li><a href="#contact">Sydney · Melbourne</a></li>
-          <li><a href="#contact">Toronto · Vancouver</a></li>
-          <li><a href="#contact">Brisbane · Calgary</a></li>
-        </ul>
+        <div class="ft-ch">Markets</div>
+        <ul class="ft-links"><li><a href="#contact">🇦🇺 Australia</a></li><li><a href="#contact">🇨🇦 Canada</a></li><li><a href="#contact">Sydney · Melbourne</a></li><li><a href="#contact">Toronto · Vancouver</a></li><li><a href="#contact">Brisbane · Calgary</a></li></ul>
       </div>
     </div>
-    <div class="footer-bottom">
-      <div>© 2026 Rapid Digitals. All rights reserved. lawyers.rapiddigitals.com</div>
-      <div class="footer-markets">
-        <span>🇦🇺 Serving Australia</span>
-        <span>·</span>
-        <span>🇨🇦 Serving Canada</span>
-      </div>
-    </div>
+    <div class="ft-bot"><span>© 2026 Rapid Digitals. All rights reserved.</span><span>🇦🇺 Australia · 🇨🇦 Canada</span></div>
   </div>
 </footer>
 
-<div class="mobile-cta-bar">
-  <a href="#contact" class="btn btn-gold">Book Free Firm Audit →</a>
+<!-- Mobile Sticky CTA -->
+<div class="mob-cta">
+  <button class="btn-amb" onclick="lenisST('#contact')" style="width:100%;justify-content:center">Book Free Firm Audit →</button>
 </div>
 
+<!-- ═══════ SCRIPTS ═══════ -->
 <script>
-// Navbar scroll
-const navbar = document.getElementById('navbar');
+'use strict';
+
+/* ── Lenis ─────────────────────────── */
+const lenis = new Lenis({
+  duration: 1.2,
+  easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+});
+gsap.ticker.add(t => lenis.raf(t * 1000));
+gsap.ticker.lagSmoothing(0);
+lenis.on('scroll', ScrollTrigger.update);
+
+function lenisST(target) {
+  const el = document.querySelector(target);
+  if (el) lenis.scrollTo(el, { offset: -72, duration: 1.35 });
+}
+
+/* ── GSAP ──────────────────────────── */
+gsap.registerPlugin(ScrollTrigger);
+
+/* ── Three.js — amber+white particles on navy hero ── */
+(function() {
+  const cv = document.getElementById('hcanvas');
+  if (!cv || typeof THREE === 'undefined') return;
+
+  const scene    = new THREE.Scene();
+  const camera   = new THREE.PerspectiveCamera(52, cv.offsetWidth / cv.offsetHeight, 0.1, 100);
+  camera.position.z = 6;
+
+  const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setSize(cv.offsetWidth, cv.offsetHeight);
+  renderer.setClearColor(0, 0);
+
+  /* Soft glow sprite texture */
+  const tx  = document.createElement('canvas');
+  tx.width  = tx.height = 64;
+  const ctx = tx.getContext('2d');
+  const g   = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0,   'rgba(255,255,255,1)');
+  g.addColorStop(0.45,'rgba(255,255,255,0.55)');
+  g.addColorStop(1,   'rgba(255,255,255,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 64, 64);
+  const sprite = new THREE.CanvasTexture(tx);
+
+  /* Particle colours — tuned for #172554 midnight navy background
+     Darker bg needs brighter, more contrasting particles             */
+  const C = [
+    new THREE.Color('#F59E0B'), // bright amber  — brand accent (most prominent)
+    new THREE.Color('#FBBF24'), // warm amber-gold — secondary warmth
+    new THREE.Color('#FFFFFF'), // pure white     — clarity, crispness
+    new THREE.Color('#E0EAFF'), // very light lavender-blue — navy harmony
+    new THREE.Color('#8BAAD4'), // muted periwinkle — depth, fades into bg
+  ];
+  // Weights: amber-heavy so they glow amber+gold against deep navy
+  const W = [0.28, 0.12, 0.32, 0.16, 0.12];
+
+  const N   = 2800;
+  const pos = new Float32Array(N * 3);
+  const col = new Float32Array(N * 3);
+
+  for (let i = 0; i < N; i++) {
+    const phi   = Math.acos(2 * Math.random() - 1);
+    const theta = Math.random() * Math.PI * 2;
+    const r     = 1.65 + Math.random() * 1.7;
+    pos[i*3]   = r * Math.sin(phi) * Math.cos(theta);
+    pos[i*3+1] = r * Math.sin(phi) * Math.sin(theta);
+    pos[i*3+2] = r * Math.cos(phi);
+
+    const rnd = Math.random();
+    let acc = 0, ci = 0;
+    for (let j = 0; j < W.length; j++) { acc += W[j]; if (rnd < acc) { ci = j; break; } }
+    col[i*3] = C[ci].r; col[i*3+1] = C[ci].g; col[i*3+2] = C[ci].b;
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute('color',    new THREE.BufferAttribute(col, 3));
+
+  const mat = new THREE.PointsMaterial({
+    size: 0.052,         /* slightly larger — #172554 is very dark */
+    map: sprite, alphaMap: sprite,
+    vertexColors: true, transparent: true,
+    opacity: 0.88,       /* boosted visibility on midnight navy */
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+  });
+
+  const pts = new THREE.Points(geo, mat);
+  pts.position.x = window.innerWidth < 768 ? 0 : 1.5;
+  scene.add(pts);
+
+  let mx = 0, my = 0;
+  window.addEventListener('mousemove', e => {
+    mx = (e.clientX / innerWidth  - 0.5) * 2;
+    my = (e.clientY / innerHeight - 0.5) * 2;
+  });
+
+  /* Scroll — drift sphere up and fade */
+  gsap.to(pts.position, { y: 2, scrollTrigger: { trigger:'#hero', start:'top top', end:'bottom top', scrub:2 } });
+  gsap.to(mat, { opacity: 0, scrollTrigger: { trigger:'#hero', start:'55% top', end:'bottom top', scrub:1.2 } });
+
+  let ry = 0, rx = 0;
+  (function tick() {
+    requestAnimationFrame(tick);
+    ry += 0.0008; rx += 0.0003;
+    pts.rotation.y = ry + mx * 0.20;
+    pts.rotation.x = rx - my * 0.12;
+    renderer.render(scene, camera);
+  })();
+
+  window.addEventListener('resize', () => {
+    renderer.setSize(cv.offsetWidth, cv.offsetHeight);
+    camera.aspect = cv.offsetWidth / cv.offsetHeight;
+    camera.updateProjectionMatrix();
+    pts.position.x = innerWidth < 768 ? 0 : 1.5;
+  });
+})();
+
+/* ── Cursor ─────────────────────────── */
+(function() {
+  const dot  = document.getElementById('cdot');
+  const ring = document.getElementById('cring');
+  if (!dot) return;
+  window.addEventListener('mousemove', e => {
+    gsap.to(dot,  { x: e.clientX - 3.5, y: e.clientY - 3.5, duration: .06, ease: 'none' });
+    gsap.to(ring, { x: e.clientX - 14,  y: e.clientY - 14,  duration: .38, ease: 'power2.out' });
+  });
+  const hEls = 'a,button,.pc-wrap,.sysc,.testc,.pstep,.pcard,.si,.faq-q';
+  document.querySelectorAll(hEls).forEach(el => {
+    el.addEventListener('mouseenter', () => document.body.classList.add('hov'));
+    el.addEventListener('mouseleave', () => document.body.classList.remove('hov'));
+  });
+})();
+
+/* ── Scroll progress bar ─────────────── */
+const pbar = document.getElementById('sprog-bar');
 window.addEventListener('scroll', () => {
-  navbar.classList.toggle('scrolled', window.scrollY > 80);
+  const pct = scrollY / (document.documentElement.scrollHeight - innerHeight) * 100;
+  pbar.style.width = pct + '%';
 }, { passive: true });
 
-// Scroll reveal
-const revealObs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
-}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-document.querySelectorAll('.reveal').forEach(r => revealObs.observe(r));
+/* ── Navbar ──────────────────────────── */
+const navEl = document.getElementById('nav');
+window.addEventListener('scroll', () => { navEl.classList.toggle('up', scrollY > 30); }, { passive: true });
+document.getElementById('mBtn').addEventListener('click', () => lenisST('#contact'));
 
-// Count-up
-function countUp(el, target, duration = 1600) {
-  let start = 0;
-  const step = target / (duration / 16);
-  const t = setInterval(() => {
-    start += step;
-    if (start >= target) { el.textContent = target; clearInterval(t); }
-    else el.textContent = Math.floor(start);
-  }, 16);
+/* ── Hero entrance animations ─────────── */
+/* Professional/measured — appropriate for law firm */
+window.addEventListener('DOMContentLoaded', () => {
+  /* Clip-path text reveals */
+  gsap.set('.h1i', { yPercent: 105 });
+  gsap.set(['#h-sub', '#h-btns', '#h-stats'], { y: 22, opacity: 0 });
+
+  const tl = gsap.timeline({ delay: .25 });
+  tl.to('.h1i', {
+    yPercent: 0,
+    duration: .95,
+    stagger: .14,
+    ease: 'power3.out',
+  })
+  .to('#h-sub',   { y: 0, opacity: 1, duration: .85, ease: 'power2.out' }, '-=.45')
+  .to('#h-btns',  { y: 0, opacity: 1, duration: .8,  ease: 'power2.out' }, '-=.6')
+  .to('#h-stats', { y: 0, opacity: 1, duration: .8,  ease: 'power2.out' }, '-=.55');
+});
+
+/* ── Scroll reveals — measured, professional ─ */
+/* Section labels */
+document.querySelectorAll('.slbl').forEach(el =>
+  gsap.from(el, {
+    scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+    x: -16, opacity: 0, duration: .6, ease: 'power2.out',
+  })
+);
+
+/* Main headings — slide up */
+document.querySelectorAll('.sh2, .faq-lt h2, .form-h2').forEach(el =>
+  gsap.from(el, {
+    scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+    y: 30, opacity: 0, duration: .9, ease: 'power3.out',
+  })
+);
+
+/* Two-col right text */
+document.querySelectorAll('.two-col-r').forEach(el =>
+  gsap.from(el, {
+    scrollTrigger: { trigger: el, start: 'top 86%', once: true },
+    y: 20, opacity: 0, duration: .8, delay: .15, ease: 'power2.out',
+  })
+);
+
+/* Cards — stagger groups */
+['.pc-wrap', '.sysc', '.pstep', '.pcard', '.testc'].forEach(cls => {
+  const items = document.querySelectorAll(cls);
+  items.forEach((el, i) =>
+    gsap.from(el, {
+      scrollTrigger: { trigger: el, start: 'top 92%', once: true },
+      y: 36, opacity: 0, duration: .75, delay: (i % 3) * .12,
+      ease: 'power3.out',
+    })
+  );
+});
+
+/* Stats */
+document.querySelectorAll('.si, .hs').forEach((el, i) =>
+  gsap.from(el, {
+    scrollTrigger: { trigger: el, start: 'top 91%', once: true },
+    y: 20, opacity: 0, duration: .65, delay: i * .08, ease: 'power2.out',
+  })
+);
+
+/* Full blocks */
+['.vs-box', '.fcard', '.faq-list'].forEach(sel => {
+  const el = document.querySelector(sel);
+  if (el) gsap.from(el, {
+    scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+    y: 32, opacity: 0, duration: .85, ease: 'power3.out',
+  });
+});
+
+/* Pain BG text parallax */
+gsap.to('.pain-bgtxt', {
+  scrollTrigger: { trigger: '.pain-sec', start: 'top bottom', end: 'bottom top', scrub: 2.5 },
+  y: -80,
+});
+
+/* ── Count-up ──────────────────────── */
+function countUp(el, target, ms) {
+  const t0 = performance.now();
+  (function loop(now) {
+    const p = Math.min((now - t0) / ms, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(eased * target);
+    if (p < 1) requestAnimationFrame(loop);
+  })(t0);
 }
-const statObs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.querySelectorAll('.stat-num-val').forEach(n => countUp(n, parseInt(n.dataset.target)));
-      statObs.unobserve(e.target);
+[...document.querySelectorAll('.cnt, .cnt-s')].forEach(el => {
+  let fired = false;
+  const ob = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !fired) {
+      fired = true;
+      countUp(el, +el.dataset.to, 1800);
+      ob.disconnect();
     }
-  });
-}, { threshold: 0.5 });
-document.querySelectorAll('.stat-card').forEach(c => statObs.observe(c));
+  }, { threshold: .5 });
+  ob.observe(el);
+});
 
-// FAQ
-document.querySelectorAll('.faq-q').forEach(q => {
-  q.addEventListener('click', () => {
-    const item = q.closest('.faq-item');
+/* ── FAQ accordion ─────────────────── */
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
     const isOpen = item.classList.contains('open');
-    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-    if (!isOpen) item.classList.add('open');
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+    });
+    if (!isOpen) { item.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
   });
 });
 
-// Lead form
-document.getElementById('leadForm').addEventListener('submit', function(e) {
+/* ── Lead form ──────────────────────── */
+document.getElementById('lForm').addEventListener('submit', function(e) {
   e.preventDefault();
-  const btn = document.getElementById('submitBtn');
-  const firstName = document.getElementById('firstName').value.trim();
-  const email    = document.getElementById('email').value.trim();
-  const phone    = document.getElementById('phone').value.trim();
-  const firmName = document.getElementById('firmName').value.trim();
-  if (!firstName || !email || !phone || !firmName) { alert('Please fill in all required fields.'); return; }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('Please enter a valid email address.'); return; }
-  btn.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Sent! We\'ll be in touch within 24 hours';
+  const g  = id => document.getElementById(id).value.trim();
+  if (!g('fn') || !g('em') || !g('ph') || !g('fi')) { alert('Please fill in all required fields.'); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g('em')))  { alert('Please enter a valid email address.'); return; }
+  const btn = document.getElementById('sbtn');
+  gsap.to(btn, { backgroundColor: '#15803D', duration: .35, ease: 'power2.out' });
+  btn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Sent — we\'ll be in touch within 24 hours';
   btn.disabled = true;
-  btn.style.background = 'linear-gradient(135deg, #16A34A, #15803D)';
   this.reset();
-});
-
-// Smooth scroll
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', function(e) {
-    const t = document.querySelector(this.getAttribute('href'));
-    if (t) { e.preventDefault(); t.scrollIntoView({ behavior:'smooth', block:'start' }); }
-  });
-});
-
-// Hamburger → scroll to form
-document.getElementById('hamburger').addEventListener('click', () => {
-  document.querySelector('#contact').scrollIntoView({ behavior:'smooth' });
 });
 </script>
 </body>
